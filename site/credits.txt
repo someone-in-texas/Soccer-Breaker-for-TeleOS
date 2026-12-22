@@ -1,0 +1,22 @@
+SOCCER BREAKER: REBOUND
+For TeleOS
+
+Made by someone-in-texas
+Based on the original Soccer Breaker (2005)
+
+The courts, characters, artwork and music were made for Rebound.
+The game draws the playing fields, effects and desktop patterns as you
+play. The cover, title, sprite sheets and scenery include artwork made
+with OpenAI image generation. The previews show the game in play.
+
+The soundtrack combines original synthesized music with instrumental
+recordings made with ElevenLabs Music for Breakthrough, Belt Drive
+and Double Click. Some impact, latch, roller, net, chalk, thread and
+click sounds use recordings made with ElevenLabs Sound Effects.
+Hear all 37 tracks in All Options > Settings > Sound test.
+
+Play the game for free. The TeleOS Game Gallery may display its cover
+and gameplay previews, including in the bundled Gallery preview.
+Please keep the artwork and recordings with the game.
+
+Thank you for playing!

@@ -1,0 +1,44 @@
+/* A second setting for reading from the couch. Keep the playing field,
+   collision geometry and the width of the score strip constant. */
+html.large body{font-size:29px}
+.large #screen>header{gap:12px}
+.large #readout small,.large .bar span{font-size:26px}
+.large #strip>div{font-size:27px;gap:9px;padding:5px 11px}
+.large #strip .long{font-size:24px}
+.large kbd{font-size:23px}
+.large .pad{padding-block:15px}
+.large .paper{line-height:1.26}
+.large .tiny,.large .by-game small,.large .drawer>span,.large .patch-head b,
+.large .skills b,.large .kit-list,.large .field-choice>span,.large .topic span{font-size:25px}
+.large .legend,.large #portrait p,.large #finish,.large #clue,
+.large .earners,.large .tally,.large .ladder b,.large .pairs b{font-size:26px}
+.large .criteria,.large .results,.large .ladder span,.large .proof p,.large .plan-note p,
+.large .honors strong,.large .record-tag,.large .sheet-number{font-size:27px}
+.large .goals p,.large .field-choice b{font-size:30px}
+.large .settings{grid-template-columns:repeat(2,534px)}
+.large .setting b{font-size:29px}
+.large .option-list{grid-template-columns:repeat(3,331px)}
+.large .tune{width:618px;padding-block:8px}
+.large .members{grid-template-columns:repeat(4,309px)}
+.large .member small{font-size:21px}
+.large .seat-card>.name,.large .recap>b,.large .indexcard{font-size:27px}
+.large .seat-card small,.large .recap.labels,.large .labels>b,
+.large .check-players>div>span:last-child{font-size:23px}
+.large .card-list{grid-template-columns:repeat(3,426px)}
+.large .manual{grid-template-columns:320px 988px}
+.large #topic{padding:16px 21px;font-size:28px;line-height:1.22}
+.large #topic canvas{width:88%;margin:0 auto 14px}
+.large .practice{grid-template-columns:repeat(3,424px)}
+.large .room-entry{font-size:26px}
+.large .room-entry small{font-size:23px}
+.large .time-out{grid-template-columns:681px 435px}
+.large .label{width:566px}
+.large .ledger .results td,.large .ledger .results th{padding:4px 8px}
+.large .matchcard{grid-template-columns:580px 618px}
+.large .rule-paper{width:1100px}
+.large .opponent{grid-template-columns:350px 600px}
+.large .kit-list b{min-width:205px}
+.large .title-options{font-size:25px}
+.large .ribbon{width:370px}
+.large .ribbon .opt{white-space:normal;line-height:1.03}
+.large .ribbon .opt img{flex:none}

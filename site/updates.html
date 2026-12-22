@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soccer Breaker: Rebound | Developer Log</title>
+<link rel="icon" href="art/ball.svg">
+<style>
+*{box-sizing:border-box} body{margin:0;background-color:#027b7c;background-image:repeating-linear-gradient(135deg,transparent 0 16px,#005f662b 16px 17px);color:#101228;font:clamp(16px,1.32vw,22px)/1.5 Tahoma,Arial,sans-serif;padding:2.5vh 3vw 6vh}
+main{width:min(100%,62em);margin:auto;background:#c3c3c3;padding:5px;box-shadow:inset 2px 2px white,inset -2px -2px #111427,inset 4px 4px #dedede,inset -4px -4px #7b7b7b,8px 9px #005455}
+header{display:flex;align-items:center;gap:.6em;padding:.25em .65em;color:white;background:linear-gradient(90deg,navy,#15499c);font-weight:700}
+header img{height:1.4em} header span{margin-left:auto;font-size:.85em}
+.mast{display:flex;align-items:center;justify-content:space-between;padding:1.2em 6%;margin:.45em;background:repeating-linear-gradient(135deg,#f11b12 0 56px,#eb140a 56px 112px);box-shadow:inset 3px 3px #86090b,inset -2px -2px #fff}
+.mast img{display:block;width:48%;max-width:440px;filter:drop-shadow(.35em .5em #931720)}
+h1{font:italic 900 clamp(1.35em,3.6vw,2.8em)/1.02 'Arial Black',Tahoma,Arial,sans-serif;margin:0;text-transform:uppercase;transform:skew(-6deg);text-align:right;color:#ffeb56;text-shadow:.06em .07em #0e066c,.09em .10em #141435}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.3em .5em .7em;gap:.5em} nav b{color:navy;padding:0 .65em}
+a{display:inline-block;color:#121644;background:#c5c5c5;font-weight:bold;box-shadow:inset 2px 2px white,inset -2px -2px #15151e,inset -4px -4px #777;padding:.35em 1.2em;text-decoration:none}
+a:focus-visible,a:hover{outline:2px dotted navy;outline-offset:-6px;color:navy;background:#ddd}
+article{background:#fffef8;margin:0 .45em .5em;padding:1em 1.65em;box-shadow:inset 2px 2px #75757d,inset -2px -2px white,inset 4px 4px #222536}
+section{padding:.5em 0 1.4em;display:flow-root}section+section{border-top:2px dotted #87889d;padding-top:1.3em}
+h2{color:navy;font-size:1.58em;line-height:1.15;margin:.25em 0;letter-spacing:-.035em}
+time{font:bold .9em 'Courier New',monospace;color:#8b2720}p{max-width:74ch;margin:.6em 0 0}
+section img{float:right;margin:.3em 0 .6em 1.55em;width:40%;border:2px solid #11143a;image-rendering:auto;box-shadow:3px 4px #babcc7}
+footer{margin:.4em .5em;padding:.2em .7em;box-shadow:inset 1px 1px #777,inset -1px -1px white;font-size:.94em}
+@media(max-width:700px){body{padding:6px}header span{display:none}article{padding:1em}section img{float:none;width:100%;margin:.5em 0}.mast{padding:.8em 4%}nav{font-size:.88em}}
+.music{display:flex;gap:1em;flex-wrap:wrap;margin-top:.95em}
+.music label{flex:1;min-width:12em;background:#ced1d4;box-shadow:inset 2px 2px #798393,inset -2px -2px white;padding:.5em .65em;color:navy;font-weight:bold}
+.music button{font:inherit;display:flex;align-items:center;gap:.5em;border:0;cursor:pointer;background:#c5c5c5;color:#122040;padding:.4em .65em;box-shadow:inset 2px 2px white,inset -2px -2px #15151e,inset -4px -4px #777;margin-top:.35em;width:100%}
+.music span{flex:1;height:.5em;background:#0a183f;box-shadow:1px 1px white,inset 2px 2px #12163e}.music i{display:block;height:100%;background:#75fa5f;width:0}
+.music button:focus-visible{outline:2px dotted #111;outline-offset:-6px}
+</style>
+</head>
+<body>
+<main>
+<header><img alt="" src="art/ball.svg"> Soccer Breaker: Rebound <span>Developer Log</span></header>
+<div class="mast"><img src="art/title.png" alt="Soccer Breaker Rebound"><h1>From the<br>workbench</h1></div>
+<nav><b id="edition">Version 1.0.0</b><a href="index.html">Play Soccer Breaker</a></nav>
+<article>
+<!-- latest -->
+<section id="kickoff">
+<div style="display:flow-root">
+<img src="journal/first-break.png" alt="Ten points pop out of a yellow tile as the ball bounces away from the first door.">
+<time datetime="2026-12-22">December 22, 2026 &nbsp; / &nbsp; 1.0.0</time>
+<h2>Kickoff in the Game Gallery!</h2>
+<p>Two taps can get you through the first door. How many will it take to pick up both stars on the way? <b>Soccer Breaker: Rebound</b> makes its public debut with 100 Campaign rooms, 96 Arcade cards and three Party games.</p>
+<p>Choose a <b>Player File</b> to save your place. In Practice, try to grab every find and beat the clock on the same trip. There’s a star waiting for you if you pull it off.</p>
+</div>
+<div style="display:flow-root;margin-top:.7em">
+<img src="journal/roof-garden.png" alt="Four players race toward the glowing first ring in Ground Rules at sunset." loading="lazy">
+<p><b>Got company?</b> Try Ground Rules on the Roof Garden court. Whoever takes the lit ring can score in either net. Play with up to four people or invite the computer to join in.</p>
+<p>Try the new volume meters in <b>Settings</b>. You’ll hear a tile crack or a double knock as you adjust the sounds. If your device can’t play the organ notes, watch for the numbers on the screen.</p>
+<p>Moving to another machine? Choose <b>All Options → Player Files → Backups…</b> to take a copy of the whole score book with you. Back up the destination first. Loading a book replaces every file, record, unlock and setting there.</p>
+</div>
+</section>
+<section id="fuseball">
+<div style="display:flow-root">
+<img src="journal/fuseball.png" alt="Four balls thread between rows of glass as three bombs count down on Rink Night." loading="lazy">
+<time datetime="2026-12-22">December 22, 2026 &nbsp; / &nbsp; 0.9.6</time>
+<h2>Light the fuse and run!</h2>
+<p>Pick <b>Fuseball</b> in Party. Tap A or Space to leave a bomb behind. Get around a corner before the cross goes up. A well-placed bomb can set off the whole row.</p>
+<p>Break through a glass panel at <b>Rink Night</b> and you might find an Air Brake. Hold A to stop, aim with the stick and let go. You get three launches. Watch out for the purple skull!</p>
+<p>All three Party games can visit Rink Night, Garnet Hall and Terminal B. The host’s number is back in front of the arrow.</p>
+</div>
+<div style="display:flow-root;margin-top:.7em">
+<img src="journal/by-the-yard.png" alt="A mint roller marked with a bent arrow crosses the skating-rink carpet in By the Yard." loading="lazy">
+<p><b>Back on the road</b> after Targ, look for breaks in the railing. Link two passages with Carbon Paper and try out a bomb bag in Deep Pile. Mint rollers come back, brass ones chew through a yellow tile and red ones pick up speed.</p>
+<p>Pick a ball after any clear, or press <b>X</b> to go straight to the rack. Check Practice for your fastest time and a separate star for a clean sweep. New balls and patches are spread farther along the way. There’s more to chase at the back of every Arcade drawer, too.</p>
+<p>The ball rolls a little faster and its trail follows the turn. Listen for the difference between wood and metal. Try <b>Light</b> rumble on a controller. Miss a turn? Take a breath before Try again lights up.</p>
+<p>Thirteen new patterns include red desktop blocks and the kind of carpet you’d skate past on the way to the snack bar. We’ve lined up their pixels to keep the floor steady as you roll.</p>
+</div>
+</section>
+<section id="sidelines">
+<img src="journal/main-menu.png" alt="The ball rolls left under Campaign, still highlighted in yellow on the title screen." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.9.5</time>
+<h2>A little farther left</h2>
+<p>Tap Left all you like on the title screen. Once you reach <b>Campaign</b>, the yellow highlight stays put while the ball keeps rolling. The same goes for Right at <b>All Options</b>.</p>
+<p>Once you’ve started a second score sheet in Arcade or Party, pick <b>Index…</b> in Records to find the one you want. Keep a spare copy of the score book with <b>Player Files → Backups…</b>.</p>
+<p>Playing from the far end of the couch? Try <b>Larger type</b> in Settings. That’s where you’ll find <b>Rumble</b>, too.</p>
+</section>
+<section id="after-hours">
+<img src="journal/exhibition.png" alt="Four club players chase the first star on the roof garden court at dusk." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.9.4</time>
+<h2>The night shift</h2>
+<p>Knock out a few yellow tiles on the title screen before you roll into a game. Leave it alone for two minutes and the club takes over. Press any button to get the ball back.</p>
+<p><i>Double Click</i> now runs a full minute, with a new brass part halfway through. The demos get four quieter arrangements, starting with <i>Double Click · Dusk</i>.</p>
+<div class="music" style="clear:both;padding-top:.6em">
+<label>30 &nbsp; Double Click<audio preload="none" src="sound/double-click.mp3"></audio></label>
+<label>34 &nbsp; Double Click · Dusk<audio preload="none" src="sound/double-click-dusk.mp3"></audio></label>
+</div>
+</section>
+<section id="name-cards">
+<img src="journal/name-card.png" alt="A pixel rocket against a sky blue square, above a row of colors with a sliding pointer." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.9.3</time>
+<h2>A little color for the team sheet</h2>
+<p>Player Files starts with four empty folders. As you fill them, we’ll put out another row, up to twelve files in all.</p>
+<p>Choose <b>Player Files</b> under All Options to change your name, icon or color. You can wear one ball on your name card and play with another.</p>
+</section>
+<section id="orange">
+<img src="journal/help.png" alt="The Odd jobs page of How to Play shows an orange, a chalk wheel and a whistle." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.9.2</time>
+<h2>Who brought the orange?</h2>
+<p>There’s a new <b>How to Play</b> booklet under All Options. Watch the ball on page one if that first yellow tile has you stumped. Page five is for anyone who’s wondering what to do with half an orange.</p>
+<p>You can open the book during a time out, too. While you’re there, check the par for the room and see what another try would cost you.</p>
+</section>
+<section id="sweep">
+<img src="journal/score-slip.png" alt="The result in Sky shows 5,000 for the exit, 3,000 for tiles and finds and 2,000 for time. At six tenths value, that comes to 6,000 points." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.9.1</time>
+<h2>Six thousand down, 994,000 to go</h2>
+<p>Two taps will get you out of Sky with 4,206 points. For all 6,000, break every yellow tile and grab every prize in 45 seconds or less. We’ve allowed a little more time for the full bonus in several rooms.</p>
+<p>We replayed a perfect run through all 100 rooms, all 2,301 taps of it. The score came to an even 1,000,000.</p>
+</section>
+<section id="party">
+<img src="journal/return-match.png" alt="All eight balls scatter as the warning stripes light up on the parquet floor." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.9.0</time>
+<h2>Anybody up for a rematch?</h2>
+<p>Four of you can play on one screen. Give the spare places to the computer and you can have eight balls tearing around the Coin Laundry. Pick a game and play up to seven rounds.</p>
+<p>In <b>Return Match</b>, put a stripe down behind you and get out of the way before the third knock. In <b>Ground Rules</b>, grab a star and make for either net. Watch out! One good shot can send the top scorer down the gutter.</p>
+</section>
+<section id="cabinet">
+<img src="journal/cabinet.png" alt="Eight drawers of challenges, from Time and Points to Survival and the Lab." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.8.0</time>
+<h2>What’s in the bottom drawer?</h2>
+<p>Arcade is open for business. You’ll find three cards in each of the eight drawers. Clear one under your own name and the next one opens for everybody. There are 96 in all.</p>
+<p>Try <b>Bad Level</b> in the Lab. Somebody put the pool in crooked. For a straight shot at the first ring, you’ll have to aim up the slope.</p>
+</section>
+<section id="hundred">
+<img src="journal/sky-writing.png" alt="A soccer ball rolls toward a star high above a violet sky. A ringed planet hangs over the nearest ledge." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.7.0</time>
+<h2>All the way to room 100</h2>
+<p>We’ve put up the last sign in room 100. On the way there, take a look at the view from 083.</p>
+<p>Every room you clear goes on your Practice list. Go back for that pink diamond without risking your score, then choose <b>Continue</b> to pick up your run.</p>
+</section>
+<section id="duet">
+<img src="journal/organ.png" alt="Three glass pipes over the numbered keys. The note strip shows two notes and a rest." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.6.0</time>
+<h2>Can you play by ear?</h2>
+<p>When the Glass Organ finishes its tune, roll over <b>PLAY</b> and hit the numbered pads in the same order. Turn on <b>Visual note cues</b> in Settings to follow the music by eye. If you mute the game, we’ll switch the lights on for you.</p>
+<p>Down the hall, a striped ball has the run of the laundry. You’ll need its help to get through Double Shift. That brings us up to room 080.</p>
+</section>
+<section id="night">
+<img src="journal/pool.png" alt="The empty indoor pool, lit by a blue diving tower and a brass lamp." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.5.0</time>
+<h2>Who left the lights on?</h2>
+<p>The pool is open after hours. In room 041, roll over the blue rings and watch the water light up.</p>
+<p>In Goal 1.0, take both keys to the red switch, then race back to the moving net. Miss it and you can try again from the <b>SAVE</b> line just before the switch.</p>
+</section>
+<section id="balcony">
+<img src="journal/balcony.png" alt="Two galleries in silhouette against an orange and purple sunset." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.4.0</time>
+<h2>A little farther to the right</h2>
+<p>The first twenty rooms fit in one window. Try rolling right in room 021 and see what happens to the balcony.</p>
+<p>We’ve made it to room 040. If you hear a clunk in Halftime Orange, pick up the orange where you found it and try the other socket first.</p>
+</section>
+<section id="music">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.3.1</time>
+<h2>Turn up the speakers</h2>
+<p>We’ve squeezed over forty minutes of music into <i>Rebound</i>. You’ll find the whole set under <b>Settings → Sound test</b>. Here are three to get you started.</p>
+<div class="music">
+<label>01 &nbsp; Open Gym<audio preload="none" src="sound/open-gym.mp3"></audio></label>
+<label>05 &nbsp; Breakthrough<audio preload="none" src="sound/breakthrough.mp3"></audio></label>
+<label>21 &nbsp; Belt Drive<audio preload="none" src="sound/belt-drive.mp3"></audio></label>
+</div>
+</section>
+<section id="service">
+<img src="journal/targ.png" alt="A warning lamp lights on the edge of Targ’s court while a purple weight rolls past." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.3.0</time>
+<h2>Keep an eye on the belt</h2>
+<p>The Service Courts are open, all the way through room 020. Targ has a new gearbox and a fairly alarming number of delivery chutes. A yellow line tells you where the next weight will roll.</p>
+<p>You can skip all four rings and still win. Each one adds 500 points before the room multiplier kicks in.</p>
+</section>
+<section id="club">
+<img src="journal/rack.png" alt="The first twelve soccer balls and a single question mark in the equipment drawer." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.2.0</time>
+<h2>Room for twelve</h2>
+<p>Sign in with a name, a color and a little picture. We’ll keep your place in the Campaign, even if the ball was halfway to the door when you left. Guests can put a score on the board, too.</p>
+<p>We’ve sewn up a few surprises for the Patch Board. Try breaking into Sky with a name on the sheet, then have a look under <b>All Options</b>.</p>
+</section>
+<section id="sky">
+<img src="journal/sky.png" alt="The ball in Sky, just below the tiles around the wooden door." loading="lazy">
+<time datetime="2026-12-21">December 21, 2026 &nbsp; / &nbsp; 0.1.0</time>
+<h2>Up, up and away!</h2>
+<p>Sky, Crossbar and Keepers are ready for a spin. In Sky, tap Up, wait for the bounce, then tap Up again. That’s 4,206 points on your first try. Think you can beat it?</p>
+</section>
+<section id="first">
+<time datetime="2026-12-21">December 21, 2026</time>
+<h2>Whatever happened to that soccer ball?</h2>
+<p>Back in 2005, you had to bounce the ball into the words <b>START GAME</b> just to get past the title screen in the original <i>Soccer Breaker</i>. We figured a few of you might appreciate an <b>Enter</b> key this time around.</p>
+<p>Here’s a trick to try in Sky, the first room in <i>Rebound</i>. When you knock out a yellow tile, you’ll bounce right back. Tap toward the hole you just made and you’re through!</p>
+</section>
+</article>
+<footer><strong>Tip</strong> &nbsp; Let go of the arrow key and you’ll keep rolling. Tap another direction to turn. &nbsp; <a href="credits.txt">Credits</a></footer>
+</main>
+<script>
+for(const tune of document.querySelectorAll('audio')){
+  const button=document.createElement('button')
+  button.innerHTML='<b>▶ Play</b><span><i></i></span>'
+  const title=tune.parentElement.firstChild.textContent
+  button.setAttribute('aria-label','Play '+title)
+  tune.after(button)
+  const caption=button.querySelector('b')
+  const bar=button.querySelector('i')
+  tune.ontimeupdate=()=>bar.style.width=(100*tune.currentTime/(tune.duration||1))+'%'
+  tune.onpause=tune.onplay=()=>{
+    caption.textContent=tune.paused?'▶ Play':'Ⅱ Pause'
+    button.setAttribute('aria-label',(tune.paused?'Play ':'Pause ')+title)
+  }
+  button.onclick=()=>{
+    if(!tune.paused){tune.pause();return}
+    // The play event may arrive after the listener picked a different song.
+    for(const other of document.querySelectorAll('audio'))if(other!==tune&&!other.paused)other.pause()
+    tune.play().catch(error=>{
+      if(error.name!=='AbortError'&&tune.paused)caption.textContent='Try again'
+    })
+  }
+}
+function quiet(){for(const tune of document.querySelectorAll('audio'))if(!tune.paused)tune.pause()}
+window.addEventListener('teleos:suspend',quiet)
+window.addEventListener('pagehide',quiet)
+</script>
+</body>
+</html>

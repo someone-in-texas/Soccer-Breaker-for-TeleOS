@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cartridge schema="1" id="games.soccer-breaker">
+  <title>Soccer Breaker: Rebound</title>
+  <developer>someone-in-texas</developer>
+  <version>1.0.0</version>
+  <updatePolicy>version</updatePolicy>
+  <repository>https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS</repository>
+  <updated>2026-12-22</updated>
+  <genre>Arcade</genre>
+  <players min="1" max="4"/>
+  <description>One tap sets the ball rolling. Crack a tile, bounce back and steer through the gap! Find your way through 100 rooms, chase gold on 96 Arcade cards or challenge friends to a match on the same screen.</description>
+  <controls>Tap an arrow, the D-pad or the left stick to turn. Enter or A chooses. Space or A uses an item. Escape or Menu pauses. Press F1 or View for help during solo play.</controls>
+  <runtime type="web" root="site" entry="index.html" viewportWidth="1440" network="offline" suspension="managed"/>
+  <input gamepads="standard"/>
+  <developerLog src="updates.html"/>
+  <icon src="cover.png"/>
+  <shopListing>
+    <screenshot src="site/journal/first-break.png" caption="Tap Up again to slip through the gap in Sky."/>
+    <screenshot src="site/journal/roof-garden.png" caption="Race for the lit ring, then score in either net on the Roof Garden court."/>
+    <screenshot src="site/journal/front-porch.png" caption="Go straight for the door or take a detour for both stars on the Front Porch."/>
+    <screenshot src="site/journal/tap-test.png" caption="Play the organ by rolling over the numbered pads in order."/>
+    <screenshot src="site/journal/first-battle.png" caption="Watch the chutes and dodge Targ’s rollers while the clock counts down."/>
+    <screenshot src="site/journal/rink-night.png" caption="Duck around a corner before the bombs go off in Fuseball."/>
+    <requirement>Use a keyboard and mouse or a standard controller. Each extra player needs a controller.</requirement>
+    <detail name="Campaign">Save your place in a player file. Revisit cleared rooms in Practice to earn clean sweep stars.</detail>
+    <detail name="Party">One to four people on six courts. Add computer opponents for up to eight balls.</detail>
+    <detail name="Options">Larger text, visual note cues, high contrast, less motion, mono sound and adjustable rumble.</detail>
+  </shopListing>
+</cartridge>

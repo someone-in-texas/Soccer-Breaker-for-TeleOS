@@ -1,0 +1,74 @@
+<p align="center"><img src="site/art/title.png" width="390" alt="Soccer Breaker: Rebound"></p>
+
+# Soccer Breaker: Rebound
+
+**One tap sets the ball rolling.** Smash a yellow tile, bounce back and turn through the gap. The door is right there. Can you grab both stars on the way?
+
+Free for [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) · 1–4 local players · Plays offline
+
+[Get the game](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/latest) · [TeleOS Game Gallery](https://github.com/someone-in-texas/TeleOS-Game-Gallery) · [Controls](#controls) · [Moving your save](#moving-your-save)
+
+![The first yellow tile bursts into pieces below a doorway in the clouds.](site/journal/first-break.png)
+
+## Play
+
+In TeleOS, open **Discover → TeleOS Game Gallery**. Find **Soccer Breaker: Rebound** under **Featured** or **Couch multiplayer**. Review the game and choose **Install**. If the Gallery still shows an older selection, press **⌘R** with that shop selected.
+
+You can also use **Add Game → Add Manually… → From GitHub** in a window. Paste this address.
+
+```text
+https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS
+```
+
+For a local copy, [download the game ZIP](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/download/v1.0.0/Soccer-Breaker-Rebound-1.0.0.zip), unzip it and use **Add Manually… → Choose Local** to select the `soccer-breaker` folder. You can also open `site/index.html` in a desktop browser. Each browser and TeleOS keep separate saves. Install just one copy in your TeleOS library.
+
+## Your first match
+
+Choose **Campaign**, pick **New File** and give yourself a name to save your place. For a quick try, choose **Play as Guest**. In the first room, tap **Up**, wait for the crack and tap **Up** again. Let go between turns. The ball keeps rolling on its own.
+
+| Campaign | Arcade |
+| --- | --- |
+| ![A roller closes in during the first Targ Battle.](site/journal/first-battle.png) | ![The ball plays a two-note tune on the organ.](site/journal/tap-test.png) |
+| Explore 100 rooms, dodge Targ’s rollers and hunt for shortcuts. Revisit a room in **Practice** to collect every find and beat par in a single run. | Pick from eight drawers of challenges. A new clear on your file opens another card for everyone. Can you earn gold on all 96? |
+
+## Pass the controllers
+
+Up to four people share a screen. Use one keyboard and mouse with up to three controllers, or give everyone a controller. Press **A** on a free controller or **Enter** at the keyboard to join. Computer players can fill the court up to eight balls.
+
+| Ground Rules | Fuseball |
+| --- | --- |
+| ![Four balls race for a glowing ring in the Roof Garden.](site/journal/roof-garden.png) | ![Three bombs count down between cracked glass panels at Rink Night.](site/journal/rink-night.png) |
+| Take the lit ring to earn a star, then score in either net. | Plant a bomb, turn the corner and watch for a chain reaction. Find an Air Brake for three chances to stop and aim. |
+
+In **Return Match**, arm your shot just before a bounce. Get off the red stripe before the third knock. All three games share six courts.
+
+## Controls
+
+| Action | Keyboard and mouse | Controller |
+| --- | --- | --- |
+| Turn | Tap arrows or WASD, or click beside the ball | D-pad or left stick |
+| Choose | Enter or click | A |
+| Use an item or arm a shot | Space or right click | A |
+| Air Brake | Hold Space, aim with mouse or arrows, release | Hold A, aim with the stick, release |
+| Change ball after a clear | X | X |
+| Back | Escape or Backspace | B |
+| Pause | Escape or P | Menu or + |
+| How to Play in solo play | F1 | View or − |
+
+Visit **All Options → Settings** for larger text, less motion, higher contrast, mono sound, visual notes, rumble and extra keys. **Sound test** has all 37 tracks. Open the **Developer Log** from Game Details to see how the game grew from the original *Soccer Breaker* (2005).
+
+## Moving your save
+
+Up to 12 player files share the Ball Rack, Patch Board and open Arcade cards. Guest runs end when you leave. High scores stay on the board.
+
+1. In a window, use a keyboard or mouse to open **All Options → Player Files → Backups… → Save a Copy…**. Keep the file private.
+2. On the destination, save a copy of the current book first. **Loading replaces every player file, record, unlock and setting there.**
+3. Choose **Load a Copy…**, check the date and counts, then confirm. The two copies play independently from then on.
+
+Updating the game keeps your player files. If a room changes shape, you may start that room again at its entrance. Your banked points stay with you.
+
+## Help and credits
+
+[Report a problem](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/issues/new) with your game version, room or mode, controls and steps to repeat it. Please leave names and save files out of public reports.
+
+[Game, art and music credits](site/credits.txt)
