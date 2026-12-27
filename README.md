@@ -20,7 +20,7 @@ You can also use **Add Game → Add Manually… → From GitHub** in a window. P
 https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS
 ```
 
-For a local copy, [download the game ZIP](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/download/v1.0.0/Soccer-Breaker-Rebound-1.0.0.zip), unzip it and use **Add Manually… → Choose Local** to select the `soccer-breaker` folder. You can also open `site/index.html` in a desktop browser. Each browser and TeleOS keep separate saves. Install just one copy in your TeleOS library.
+For a local copy, [download the game ZIP](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/download/v1.1.0/Soccer-Breaker-Rebound-1.1.0.zip), unzip it and use **Add Manually… → Choose Local** to select the `soccer-breaker` folder. You can also open `site/index.html` in a desktop browser. Each browser and TeleOS keep separate saves. Install just one copy in your TeleOS library.
 
 ## Your first match
 
@@ -61,9 +61,11 @@ Visit **All Options → Settings** for larger text, less motion, higher contrast
 
 Up to 12 player files share the Ball Rack, Patch Board and open Arcade cards. Guest runs end when you leave. High scores stay on the board.
 
-1. In a window, use a keyboard or mouse to open **All Options → Player Files → Backups… → Save a Copy…**. Keep the file private.
-2. On the destination, save a copy of the current book first. **Loading replaces every player file, record, unlock and setting there.**
-3. Choose **Load a Copy…**, check the date and counts, then confirm. The two copies play independently from then on.
+**In TeleOS 3**, open **Settings → Save Data → Soccer Breaker** to transfer your club as one Universal Saves file. It carries all 12 seats, runs, paused rooms, patches, records and unlocks. Volume, controls and accessibility choices stay on this computer. Keep the file private. Players can browse with a controller. Use a mouse or keyboard in a window to export, import, erase or start over.
+
+When TeleOS offers to copy an existing book, it uses the latest readable local revision and leaves the originals in place. Cancelling the first transfer keeps the old local book active. After switching, an older game can show outdated progress. To try another club, back up the current book first. Read the player list before confirming a switch. To go back, choose the previous book in **Save History**.
+
+**In a browser or an older console**, choose **All Options → Player Files → Backups… → Save a Copy…**. To bring that JSON copy into the game, choose **Load a Copy…** there and check the date and counts. **Loading replaces the entire book.** Save the current one first. The older local format includes settings. A managed game ignores incoming settings and puts the previous book in Save History before loading the copy. Use TeleOS Settings for files ending in `.teleos-save`.
 
 Updating the game keeps your player files. If a room changes shape, you may start that room again at its entrance. Your banked points stay with you.
 

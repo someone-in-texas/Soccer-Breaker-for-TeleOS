@@ -1,8 +1,8 @@
 (() => {
   'use strict'
-  const S=globalThis.SB,U=S.ui,db=S.db=S.open()
+  const S=globalThis.SB,U=S.ui,db=S.db={}
   const {ctx:c,button,strip,heading,panel,box,esc,key,grid,pad,num,timer,$}=U
-  const opts=db.data.options
+  let opts
   function apply(){
     const a=S.audio
     for(const k of ['master','music','effects','cues'])a[k]=opts[k]/10
@@ -12,7 +12,19 @@
     document.documentElement.classList.toggle('still',!!opts.motion)
     document.documentElement.classList.toggle('large',!!opts.large)
   }
-  apply()
+  S.startBook=start=>{
+    function ready(store){
+      if(store){
+        S.load(store,db)
+        store.checkpoint(U.hide)
+      }else S.open(db)
+      opts=db.data.options
+      apply()
+      start()
+    }
+    if(window.TeleOS?.saves)S.openScoreBook().then(ready).catch(S.cannotOpen)
+    else ready(null)
+  }
   function mute(){
     opts.mute=!opts.mute
     apply();db.save();if(!opts.mute){S.audio.start();S.audio.theme(S.audio.playing())}
@@ -49,11 +61,16 @@
     panel('message',()=>box(title,'<div class="paper"><p>'+text+'</p></div><div class="actions">'+button('OK',()=>close())+'</div>'),{back:()=>close()})
     strip('Press Enter or pad A to return.')
   }
-  function confirm(title,text,yes,action,back){
+  function confirm(title,text,yes,action,back,files=false){
     U.step=null
+    const hint='Use a mouse or keyboard in a window to confirm. Cancel keeps your current data.'
+    const commit=source=>{
+      if(files&&(source!=='desk'||window.TeleOS?.fullscreen||document.fullscreenElement))return strip(hint)
+      action(source)
+    }
     panel('confirm',()=>box(title,'<div class="paper"><p>'+text+'</p></div><div class="actions">'+
-      button('Cancel',()=>back())+button(yes,()=>action())+'</div>'),{back:()=>back(),columns:2})
-    strip('Choose Cancel to go back.')
+      button('Cancel',()=>back())+button(yes,commit,'btn',files?'data-teleos-windowed':'')+'</div>'),{back:()=>back(),columns:2})
+    strip(files?hint:'Choose Cancel to go back.')
   }
   function profiles(label,choose,back=home,settings={}){
     const {used=[],guest=true,manage=false,number=0,device=null}=settings
@@ -128,7 +145,7 @@
     }
     function remove(){
       confirm('Erase the file for '+esc(old.name)+'?', 'This will erase the saved run, practice rooms and personal patch dates for '+esc(old.name)+'. The score tables and the club’s collection will stay as they are.',
-        'Erase File',()=>{db.remove(old);back()},()=>show())
+        'Erase File',()=>{db.remove(old);back()},()=>show(),true)
     }
     function show(index){
       const colors=!draft.ballIcon,start=colors?2:1

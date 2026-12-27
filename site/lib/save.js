@@ -88,7 +88,8 @@
       return doc
     }catch{return null}
   }
-  function load(storage){
+  function load(storage,db={}){
+    const managed=storage?.checkpoint ? storage : null
     let data=blank(), saved=[null,null], good=-1, warning='',locked=false
     try{
       if(!storage)throw Error()
@@ -108,10 +109,14 @@
         }
       }
     }catch{warning='There’s no room to save here. You can play until you quit.';locked=true}
-    data.options=settings(data.options)
-    const db={data,warning,locked,dirty:good<0}
+    data.options=settings(managed?managed.options():data.options)
+    if(managed){
+      if(locked)throw Error('Unreadable score book')
+      managed.saveOptions(data.options)
+    }
+    Object.assign(db,{data,warning,locked,managed,dirty:good<0&&!managed})
     function write(book){
-      if(db.locked)return false
+      if(db.locked||managed?.hasFailed(0))return false
       try{
         if(saved.some((prev,i)=>prev!==storage.getItem(STORE+i))){
           db.warning='Another window has changed the score book. Reopen the game to see its scores.'
@@ -123,6 +128,7 @@
         const check=read(raw)
         if(!check||check.newer)throw Error('invalid')
         storage.setItem(STORE+next,raw)
+        managed?.saveOptions(book.options)
         if(storage.getItem(STORE+next)!==raw)throw Error('write')
         saved[next]=raw;good=next;db.dirty=false
         book.revision=revision
@@ -143,6 +149,7 @@
     // and a read-back. Give the replacement the next local revision, even if
     // the portable copy was written much earlier on a different machine.
     function install(raw){
+      if(managed)return false
       const incoming=readCopy(raw)
       if(!incoming)return false
       const next=incoming.book
@@ -152,6 +159,33 @@
       Object.assign(data,next)
       db.idle=0;db.warning=''
       return true
+    }
+    // A browser JSON copy has no TeleOS identity. Validate it before
+    // touching the active book, then get native consent to archive the
+    // departing club. Never append another club's scores to its history.
+    async function installManaged(raw){
+      if(!managed||db.locked||db.replacing||managed.waiting||
+        globalThis.TeleOS?.fullscreen||document.fullscreenElement)return false
+      const incoming=readCopy(raw)
+      if(!incoming)return false
+      let next
+      try{next=S.unpackBook(S.packBook(incoming.book),data.options)}catch{return false}
+      db.replacing=true
+      try{
+        if(db.dirty&&!save()||!await managed.flush(0))return false
+        if(managed.waiting||globalThis.TeleOS?.fullscreen||document.fullscreenElement)return false
+        if(managed.occupied()&&!await managed.erase(0))return false
+        saved=[null,null];good=-1
+        if(!write(next)||!await managed.flush(0)){
+          db.locked=true
+          db.warning='The copy was not confirmed. Keep your backup. Check Save History for the previous book.'
+          return false
+        }
+        next.options=data.options
+        Object.assign(data,next)
+        db.idle=0;db.warning=''
+        return true
+      }finally{db.replacing=false}
     }
     function id(prefix){return prefix+(++data.serial)}
     function create(slot,name,icon=0,tint=0,ballIcon=null){
@@ -200,12 +234,12 @@
         save()
       }
     }
-    return Object.assign(db,{save,install,id,create,remove,player,journey,fresh,mark,playTick})
+    return Object.assign(db,{save,install,installManaged,id,create,remove,player,journey,fresh,mark,playTick})
   }
-  function open(){
+  function open(db){
     let storage
     try{storage=globalThis.localStorage}catch{}
-    return load(storage)
+    return load(storage,db)
   }
   function compare(a,b) {
     for(let i=0;i<a.sort.length;i++)if(a.sort[i]!==b.sort[i])return a.sort[i]-b.sort[i]
@@ -243,5 +277,6 @@
     Object.setPrototypeOf(g.map,S.Floor.prototype)
     return g
   }
-  Object.assign(S,{load,open,backup,readCopy,post,compare,place,defaults,copy,photograph,restore})
+  Object.assign(S,{load,open,backup,readCopy,post,compare,place,defaults,copy,photograph,restore,
+    readBook:read,emptyBook:blank})
 })()

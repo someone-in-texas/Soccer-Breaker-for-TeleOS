@@ -26,7 +26,7 @@
     }
     const take=source=>{
       if(current)S.confirm('Start over?', 'Starting at room 001 will replace this run and its '+num(run.bank)+' points. You’ll keep your records and practice rooms.',
-        'Start new run',()=>go(source),()=>locker(1))
+        'Start new run',device=>go(p.id?device:source),()=>locker(1),!!p.id)
       else go(source)
     }
     panel('locker',()=>box('Campaign','<div class="locker"><div class="locker-info">'+

@@ -187,7 +187,9 @@
     }
   }
   Object.assign(S,{app,title,launch,resume,pause,reclaim,roomHint,footerHelp,instructions,curtain})
-  S.picture('sky');S.picture('starting-line')
-  title()
-  U.run()
+  S.startBook(()=>{
+    S.picture('sky');S.picture('starting-line')
+    title()
+    U.run()
+  })
 })()

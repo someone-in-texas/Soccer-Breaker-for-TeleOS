@@ -68,7 +68,8 @@
     target.classList.add('selected');target.tabIndex=0;ui.index=i
     ui.onFocus?.(i,target)
   }
-  const accepted=id=>!ui.suspended&&(!ui.capture||ui.capture.device===id)
+  const waiting=()=>!S.db?.data||S.db.replacing||S.db.managed?.waiting
+  const accepted=id=>!waiting()&&!ui.suspended&&(!ui.capture||ui.capture.device===id)
   function panel(view,render=()=>'',options={}){
     ui.view=view;ui.buttons=[];ui.index=-1;ui.typing=null
     ui.onMute=null;ui.activity=null;ui.wake=null
@@ -163,7 +164,7 @@
   const keys=new Set()
   ui.pressed=(id,action)=>{
     if(id!=='desk')return !!ui.hold[id]?.[action]
-    for(const code of keys)if((S.db?.data.options.keys?.[code]??map[code])===action)return true
+    for(const code of keys)if((S.db?.data?.options.keys?.[code]??map[code])===action)return true
     return false
   }
   window.addEventListener('keydown',e=>{
@@ -176,7 +177,7 @@
     }
     if(ui.view==='title')ui.activity?.()
     if(ui.typing?.(e)){e.preventDefault();return}
-    const action=e.code==='Tab'?(e.shiftKey?'prior':'next'):(S.db?.data.options.keys?.[e.code]??map[e.code])
+    const action=e.code==='Tab'?(e.shiftKey?'prior':'next'):(S.db?.data?.options.keys?.[e.code]??map[e.code])
     if(!action)return
     e.preventDefault()
     if(e.repeat||keys.has(e.code))return
@@ -254,8 +255,10 @@
     ui.suspended=true
     S.stopRumble()
     keys.clear()
-    ui.onHide?.()
-    if(S.db?.dirty)S.db.save()
+    if(!S.db?.replacing){
+      ui.onHide?.()
+      if(S.db?.dirty)S.db.save()
+    }
     S.audio.pause(true)
   }
   function show(){
@@ -272,6 +275,11 @@
   resize()
   let last,rest=0
   function frame(ms){
+    if(waiting()){
+      ui.reset=true;ui.neutral=true
+      requestAnimationFrame(frame)
+      return
+    }
     poll()
     if(ui.reset||last===undefined||ui.suspended){rest=0;last=ms;ui.reset=false}
     rest+=Math.min(125,Math.max(0,ms-last));last=ms
@@ -281,6 +289,6 @@
     }
     requestAnimationFrame(frame)
   }
-  Object.assign(ui,{$,esc,pad,num,timer,key,grid,heading,strip,box,button,select,panel,handle,fitField,run:()=>requestAnimationFrame(frame)})
+  Object.assign(ui,{hide,$,esc,pad,num,timer,key,grid,heading,strip,box,button,select,panel,handle,fitField,run:()=>requestAnimationFrame(frame)})
   S.ui=ui
 })()
