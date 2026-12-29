@@ -2,16 +2,21 @@
 <cartridge schema="1" id="games.soccer-breaker">
   <title>Soccer Breaker: Rebound</title>
   <developer>someone-in-texas</developer>
-  <version>1.1.0</version>
+  <version>1.1.1</version>
   <updatePolicy>version</updatePolicy>
   <repository>https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS</repository>
-  <updated>2026-12-27</updated>
+  <updated>2026-12-29</updated>
   <genre>Arcade</genre>
   <players min="1" max="4"/>
   <description>One tap sets the ball rolling. Crack a tile, bounce back and steer through the gap! Find your way through 100 rooms, chase gold on 96 Arcade cards or challenge friends to a match on the same screen.</description>
   <controls>Tap an arrow, the D-pad or the left stick to turn. Enter or A chooses. Space or A uses an item. Escape or Menu pauses. Press F1 or View for help during solo play.</controls>
   <runtime type="web" root="site" entry="index.html" viewportWidth="1440" network="offline" suspension="managed"/>
   <portableSaves api="1" model="shared" slots="1" schema="1" validator="scorebook-v1.json"/>
+  <saveMigration>
+    {"version": 1, "slots": [
+      {"slot": 1, "keys": ["games.soccer-breaker.book.0", "games.soccer-breaker.book.1"], "labels": ["Book 1", "Book 2"], "maxBytes": 8388608, "versions": {"format": 1}}
+    ]}
+  </saveMigration>
   <input gamepads="standard"/>
   <developerLog src="updates.html"/>
   <icon src="cover.png"/>
