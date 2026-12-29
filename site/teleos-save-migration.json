@@ -1,0 +1,3 @@
+{"version": 1, "slots": [
+  {"slot": 1, "keys": ["games.soccer-breaker.book.0", "games.soccer-breaker.book.1"], "labels": ["Book 1", "Book 2"], "maxBytes": 8388608, "versions": {"format": 1}}
+]}

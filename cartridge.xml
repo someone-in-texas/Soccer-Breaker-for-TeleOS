@@ -12,11 +12,6 @@
   <controls>Tap an arrow, the D-pad or the left stick to turn. Enter or A chooses. Space or A uses an item. Escape or Menu pauses. Press F1 or View for help during solo play.</controls>
   <runtime type="web" root="site" entry="index.html" viewportWidth="1440" network="offline" suspension="managed"/>
   <portableSaves api="1" model="shared" slots="1" schema="1" validator="scorebook-v1.json"/>
-  <saveMigration>
-    {"version": 1, "slots": [
-      {"slot": 1, "keys": ["games.soccer-breaker.book.0", "games.soccer-breaker.book.1"], "labels": ["Book 1", "Book 2"], "maxBytes": 8388608, "versions": {"format": 1}}
-    ]}
-  </saveMigration>
   <input gamepads="standard"/>
   <developerLog src="updates.html"/>
   <icon src="cover.png"/>
