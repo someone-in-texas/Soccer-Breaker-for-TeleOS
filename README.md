@@ -20,7 +20,7 @@ You can also use **Add Game → Add Manually… → From GitHub** in a window. P
 https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS
 ```
 
-For a local copy, [download the game ZIP](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/download/v1.1.0/Soccer-Breaker-Rebound-1.1.0.zip), unzip it and use **Add Manually… → Choose Local** to select the `soccer-breaker` folder. You can also open `site/index.html` in a desktop browser. Each browser and TeleOS keep separate saves. Install just one copy in your TeleOS library.
+For a local copy, [download the game ZIP](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/download/v1.1.1/Soccer-Breaker-Rebound-1.1.1.zip), unzip it and use **Add Manually… → Choose Local** to select the `soccer-breaker` folder. You can also open `site/index.html` in a desktop browser. Each browser and TeleOS keep separate saves. Install just one copy in your TeleOS library.
 
 ## Your first match
 
