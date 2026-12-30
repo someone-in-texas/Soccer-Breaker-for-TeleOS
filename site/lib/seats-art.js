@@ -17,6 +17,26 @@
     label(c,String(n),0,1,21,navy,null)
     c.restore()
   }
+  function knockout(c,a,g,m,x,y){
+    const by=a.causes
+    const compact=g.exhibition||by.length>2
+    const top=y+(compact?56:63)
+    label(c,'OUT',x,top+23,20,'#ffac9f',null)
+    // Keep names within the 100px rail, including wide player-file names.
+    c.font='900 17px Tahoma, Arial, sans-serif'
+    c.fillStyle=paper
+    c.fillText(S.matchName(m,a.num),x,top,92)
+    const start=top+45
+    if(!by.length)return c.fillText('Edge',x,start)
+    if(by.length===1&&by[0]===a.num)return c.fillText(g.mode==='fuse'?'Own bomb':'Own stripe',x,start,92)
+    const lines=g.exhibition?2:3
+    for(let i=0;i<Math.min(by.length,lines);i++){
+      const more=i===lines-1&&by.length>lines
+      const text=more?'+'+(by.length-i)+' more':(i?'+ ':'By ')+S.matchName(m,by[i])
+      c.fillStyle=more?paper:inks[by[i]-1]
+      c.fillText(text,x,start+19*i,92)
+    }
+  }
   function rail(c,players,x,g,m){
     // A stand-alone demonstration has no match trophies. Leave room
     // below all four score panels for the corner badge.
@@ -38,11 +58,10 @@
       const trophies=m?.rows.find(v=>v.num===a.num)?.trophies||0
       if(!a.alive)fill(c,'#0b1520c0',x,y+6,100,tall-6)
       const fuse=g.mode==='fuse'
-      badge(c,a.num,a.cpu,cx,y+(fuse?27:43),fuse?1.08:1.43,!a.alive)
-      if(!a.alive){
-        label(c,'OUT',cx,y+89,20,'#ffac9f',null)
-        label(c,a.causes.length?'by '+a.causes.join('+'):'Edge',cx,y+110,17,paper,null)
-      }else if(g.mode==='fuse')S.fuseRail(c,a,g,cx,y)
+      const small=fuse||!a.alive
+      badge(c,a.num,a.cpu,cx,y+(small?27:43),small?1.08:1.43,!a.alive)
+      if(!a.alive)knockout(c,a,g,m,cx,y)
+      else if(fuse)S.fuseRail(c,a,g,cx,y)
       else if(g.ground){
         fill(c,navy,x+12,y+78,76,38)
         label(c,String(a.goals),cx,y+97,30,a.stamp?gold:paper,null)
@@ -55,8 +74,8 @@
         fill(c,mint,cx-31,y+94,62*n,7)
       }else label(c,'READY',cx,y+95,17,mint,null)
       if(!g.exhibition){
-        const ty=y+(fuse?159:141)
-        trophy(c,cx-17,ty,fuse?.78:.96);label(c,String(trophies),cx+17,ty+1,fuse?21:24,paper,null)
+        const ty=y+(small?159:141)
+        trophy(c,cx-17,ty,small?.78:.96);label(c,String(trophies),cx+17,ty+1,small?21:24,paper,null)
       }
     }
     if(g.exhibition)fill(c,'#030d24',x,4*tall,100,4)

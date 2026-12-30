@@ -35,6 +35,14 @@
     const el=$(id)
     if(el.textContent!==s)el.textContent=s
   }
+  function fitNames(selector){
+    for(const el of front.querySelectorAll(selector)){
+      if(el.scrollWidth>el.clientWidth){
+        const size=parseFloat(getComputedStyle(el).fontSize)
+        el.style.fontSize=Math.max(18,Math.floor(size*el.clientWidth/el.scrollWidth))+'px'
+      }
+    }
+  }
   function heading(mode,title,readout=''){
     setText('mode',mode);setText('caption',title)
     if(ui.lastHeader!==readout){$('readout').innerHTML=readout;ui.lastHeader=readout}
@@ -295,6 +303,6 @@
     }
     requestAnimationFrame(frame)
   }
-  Object.assign(ui,{hide,$,esc,pad,num,timer,key,grid,heading,strip,box,choice,button,select,panel,handle,fitField,run:()=>requestAnimationFrame(frame)})
+  Object.assign(ui,{hide,$,esc,pad,num,timer,key,grid,heading,strip,box,choice,button,select,panel,handle,fitField,fitNames,run:()=>requestAnimationFrame(frame)})
   S.ui=ui
 })()

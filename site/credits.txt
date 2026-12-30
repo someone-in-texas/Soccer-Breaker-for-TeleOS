@@ -8,6 +8,7 @@ The courts, characters, artwork and music were made for Rebound.
 The game draws the playing fields, effects and desktop patterns as you
 play. The cover, title, sprite sheets and scenery include artwork made
 with OpenAI image generation. The previews show the game in play.
+The Party previews use fictional player names.
 
 The soundtrack combines original synthesized music with instrumental
 recordings made with ElevenLabs Music for Breakthrough, Belt Drive

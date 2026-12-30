@@ -34,11 +34,11 @@
       ['Floor',r.plain?'Plain floor':'Full works']]
     const back=()=>D.lobby()
     const hints=['Use Left and Right to pick a game. Press Enter or pad A to start.',
-      r.rounds===1?'One round for the whole match!':'Play all '+r.rounds+' rounds. Whoever wins the most trophies takes the match.',
+      r.rounds===1?'One round for the whole match!':'Play all '+r.rounds+' rounds. Win the most rounds to take the match.',
       r.court<0?'First up is '+S.tables[side].name+'. You’ll switch courts after each round.':'Choose Rotate to play a different court each round.',
       r.mode==='fuse'?(r.plain?'Both bombs work. No pickups.':'Stack bomb bags, blast boosts and speed wheels. Dodge the curse!'):
         r.plain?'Plain floor skips the tools and floor change.':'Look for tools eight seconds into the round.',
-      'Start the match.','Change the lineup.','See the rules and items.','Leave Party and clear tonight’s tally.']
+      'Start the match.','Change the lineup.','See the rules and items.','Leaving resets match wins for this party.']
     const play=()=>S.kickoff()
     panel('setup',()=>box('Match Setup',
       '<div class="matchcard"><div class="match-image">'+field()+'</div><div class="match-right">'+

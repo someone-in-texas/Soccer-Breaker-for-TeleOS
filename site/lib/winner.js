@@ -26,23 +26,26 @@
     const one=champ.length===1,featured=one?champ[0]:null
     const shirts=one?[featured]:champ
     const size=one?167:champ.length<=2?135:champ.length<=4?77:58
-    const title=featured?esc(featured.seat.name)+' wins!':champ.length?'A tie for first!':'No winner'
-    const won=featured?.trophies
-    const bottom=featured?won+' troph'+(won===1?'y':'ies')+'  ·  Player '+featured.num:
-      champ.length?champ.length+' players share the win.':'Every round was a draw.'
+    const title=featured?esc(S.matchName(m,featured.num))+' wins!':champ.length?'A tie for first!':'No winner'
+    const bottom=featured?'Player '+featured.num+'  ·  '+featured.trophies+' round'+(featured.trophies===1?'':'s')+' won':
+      champ.length?champ.length+' players each get a match win.':'Every round was a draw.'
     return '<div class="honors inset"><canvas class="pennant" width="390" height="110"></canvas>'+
       '<h1>'+title+'</h1><div class="featured">'+(shirts.length?shirts.map(row=>D.face(row.seat.skin,size)).join(''):
         '<canvas width="156" height="156" id="cup"></canvas>')+'</div><strong>'+bottom+'</strong></div>'
   }
   function scoreRows(){
     const m=P.match
+    const rounds=m.scores.map((_,i)=>'<i>'+(i+1)+'</i>').join('')
     const details=m.rows.map(row=>{
       const a=row.seat,k=a.token,winner=m.wins.includes(a.num)
       const trophies=row.won.map(y=>y?'<canvas width="34" height="32" data-trophy></canvas>':'<i>·</i>').join('')
       return '<div class="recap'+(winner?' winner':'')+'">'+D.tag(a)+'<b>'+esc(a.name)+'</b>'+
-        '<div class="cups">'+trophies+'</div><span>'+row.trophies+'</span><span>'+P.tonight[k].wins+'</span></div>'
+        '<div class="cups">'+trophies+'</div><span>'+row.trophies+'</span><span class="party-wins">'+P.tonight[k].wins+'</span></div>'
     }).join('')
-    return '<div class="paper scoresheet"><div class="recap labels"><b>Player</b><span>Rounds</span><span>Cups</span><span>Tonight</span></div>'+details+'</div>'
+    return '<div class="paper scoresheet"><div class="recap labels"><b>Player</b>'+
+      '<div>By round<div class="cups">'+rounds+'</div></div>'+
+      '<span>Rounds won <small>This match</small></span>'+
+      '<span class="party-wins">Matches won <small>This party</small></span></div>'+details+'</div>'
   }
   function partyWinner(focus=0){
     const m=P.match,{news}=m.receipt
@@ -63,8 +66,8 @@
     let ready=false
     function note(){
       const lost=D.missingSeats().length
-      strip(D.missingSeats().includes(D.owner())?'Press Enter or pad A to return to Players.':lost?'Choose Change Players to reconnect a controller.':award()||'Tonight counts match wins, including ties for first.',
-        news.patches.length?key('X')+' Patches':key('Esc')+' Leave party','Host &nbsp; '+D.playerName(D.owner()))
+      strip(D.missingSeats().includes(D.owner())?'Press Enter or pad A to return to Players.':lost?'Choose Change Players to reconnect a controller.':award()||'Ties for first count. Leaving Party resets match wins.',
+        news.patches.length?key('X')+' Patches':key('Esc')+' Leave party','Host <span class="name">'+D.playerName(D.owner())+'</span>')
     }
     panel('winner',()=>box(label,
       '<div class="final-sheet">'+results()+scoreRows()+'</div><div class="actions rematch">'+
@@ -79,6 +82,7 @@
         return grid(a)
       }
     })
+    U.fitNames('.honors h1,.recap:not(.labels)>b')
     note()
     const flag=U.front.querySelector('.pennant').getContext('2d')
     pennant(flag);D.shirts()

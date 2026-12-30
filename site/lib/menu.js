@@ -115,12 +115,7 @@
             used.includes(slot.p.id)?'Already playing. Choose another file.':'Choose this player.'
           strip(note,key('Enter')+' Choose',key('Esc')+' Back')
         }})
-    for(const el of U.front.querySelectorAll('.member .name')){
-      if(el.scrollWidth>el.clientWidth){
-        const size=parseFloat(getComputedStyle(el).fontSize)
-        el.style.fontSize=Math.max(18,Math.floor(size*el.clientWidth/el.scrollWidth))+'px'
-      }
-    }
+    U.fitNames('.member .name')
   }
   function edit(slot,done,back,manage){
     const old=db.data.players[slot]

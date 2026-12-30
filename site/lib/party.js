@@ -27,7 +27,7 @@
     S.app.game=null;S.app.player=null;S.title(2)
   }
   function exitParty(back){
-    S.confirm('Leave the party?','Leaving clears tonight’s tally. You’ll keep your records and patches.','Leave party',home,back)
+    S.confirm('Leave the party?','Leaving resets the match wins for this party. You’ll keep your records and patches.','Leave party',home,back)
   }
   function freeSeat(){
     for(let num=1;num<=8;num++)if(!P.seats.some(s=>s.num===num))return num
@@ -226,7 +226,7 @@
       },
       focus:i=>strip(i<8?(arrange[i]?.cpu?'Change the CPU’s difficulty or ball, or drop it.':arrange[i]?'Select a player to change their ball or take them out.':people===4?'Add a CPU.':'Press A on another controller to join in.'):
         i===8?(n<2?'Bring in a friend or add a CPU to start.':'Choose a game, a court and the number of rounds.'):i===9?'Choose a difficulty and a ball for the CPU.':
-        i===10?'Up to four people can play at once.':'Leaving clears tonight’s tally.',key('Esc')+' Back')
+        i===10?'Up to four people can play at once.':'Leaving resets match wins for this party.',key('Esc')+' Back')
     })
     U.onLoss=lostLobby;shirts()
   }

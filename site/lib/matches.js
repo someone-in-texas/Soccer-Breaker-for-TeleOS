@@ -32,6 +32,15 @@
     return {id,seed,rotation,rules:Object.freeze({...rules}),seats:Object.freeze(roster),rows,
       scores:[],wins:[],time:0,complete:false,current:null,settled:false}
   }
+  // Imported names can exceed the ten characters on the game keyboard.
+  // Keep the full name on the roster and distinguish identical short labels.
+  const shortName=name=>name.length<=10?name:[...name].slice(0,9).join('')+'…'
+  function matchName(m,num){
+    if(!m)return 'CPU '+num // CPU-only exhibition
+    const seat=m.seats.find(s=>s.num===num)
+    const name=shortName(seat.name)
+    return m.seats.some(s=>s!==seat&&shortName(s.name)===name)?'#'+num+' '+name:name
+  }
   function playNext(m){
     if(m.current||m.complete)return null
     const index=m.scores.length,{mode,court,plain}=m.rules
@@ -130,5 +139,5 @@
     m.settled=true
     return {book,news}
   }
-  Object.assign(S,{roundCounts,defaultSetup,validSeats,newMatch,playNext,signRound,partyBook,recordMatch})
+  Object.assign(S,{roundCounts,defaultSetup,validSeats,newMatch,matchName,playNext,signRound,partyBook,recordMatch})
 })()

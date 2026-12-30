@@ -20,7 +20,7 @@ You can also use **Add Game → Add Manually… → From GitHub** in a window. P
 https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS
 ```
 
-For a local copy, [download the game ZIP](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/download/v1.2.0/Soccer-Breaker-Rebound-1.2.0.zip), unzip it and use **Add Manually… → Choose Local** to select the `soccer-breaker` folder. You can also open `site/index.html` in a desktop browser. Each browser and TeleOS keep separate saves. Install just one copy in your TeleOS library.
+For a local copy, [download the game ZIP](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/download/v1.2.1/Soccer-Breaker-Rebound-1.2.1.zip), unzip it and use **Add Manually… → Choose Local** to select the `soccer-breaker` folder. You can also open `site/index.html` in a desktop browser. Each browser and TeleOS keep separate saves. Install just one copy in your TeleOS library.
 
 ## Your first match
 
@@ -37,10 +37,12 @@ Up to four people share a screen. Use one keyboard and mouse with up to three co
 
 | Ground Rules | Fuseball |
 | --- | --- |
-| ![Four balls race for a glowing ring in the Roof Garden.](site/journal/roof-garden.png) | ![Player 1 turns down an aisle as a basic bomb goes off behind the ball at Rink Night.](site/journal/rink-night.png) |
+| ![Four balls race for a glowing ring in the Roof Garden.](site/journal/roof-garden.png) | ![The right side of the court shows that Pip knocked out CPU 5 and CPU 4 knocked out CPU 6.](site/journal/fuseball-knockouts.png) |
 | Take the lit ring to earn a star, then score in either net. | Plant a bomb and turn clear of its cross. Get off the stripes before the court shrinks, then bounce off the new walls. |
 
 In **Return Match**, arm your shot just before a bounce. Get off the red stripe before the third knock. All three games share six courts.
+
+In Fuseball and Return Match, look under **OUT** to see who knocked you out. In the [final standings](site/journal/party-standings.png), each trophy marks a round you won. **Rounds won** counts just this match. **Matches won** adds up across games until you leave Party. Tied for first? Each winner gets a match win.
 
 ### Fuseball tips
 
