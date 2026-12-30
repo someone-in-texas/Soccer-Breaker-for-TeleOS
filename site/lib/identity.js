@@ -122,14 +122,16 @@
     const accept=()=>{draft.tint=palette[at];back()}
     panel('swatches',()=>box('Change color','<div class="palette"><div class="paper" id="color-sample"></div>'+
       '<div class="palette-track inset">'+palette.map(id=>'<i style="background:'+colors[id]+'"></i>').join('')+
-      '<span id="grip"></span><input type="range" min="0" max="'+(palette.length-1)+'" step="1" id="rainbow" aria-label="Icon color"></div>'+
+      '<span id="grip"></span><input '+U.choice(accept)+' type="range" min="0" max="'+(palette.length-1)+'" step="1" id="rainbow" aria-label="Icon color"></div>'+
       '<div class="actions">'+button('OK',accept)+button('Cancel',back)+'</div></div>'),{
       back,key(a){
-        if(['left','right','lb','rb'].includes(a)){
+        if(a==='lb'||a==='rb'||U.index===0&&(a==='left'||a==='right')){
           update(at+(a==='left'||a==='lb'?-1:1))
           return true
         }
-      }
+        return grid(a)
+      },focus:i=>strip(i===0?'Use Left and Right to change the color.':i===1?'Keep this color.':'Keep your original color.',
+        key('Enter')+' Choose',key('Esc')+' Cancel')
     })
     const blocked=()=>U.suspended||U.capture&&U.capture.device!=='desk'
     $('rainbow').onpointerdown=e=>{if(blocked()||e.pointerType==='touch')e.preventDefault()}
@@ -139,7 +141,6 @@
       U.select(0,true)
     }
     update(at)
-    strip('Use Left and Right to change the color.',key('Enter')+' Choose',key('Esc')+' Cancel')
   }
   Object.assign(S,{icon,identity,chooseIcon,chooseTint})
 })()

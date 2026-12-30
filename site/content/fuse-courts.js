@@ -4,8 +4,11 @@
   'use strict'
   const S=globalThis.SB
   const prizes={
-    bomb:{name:'Bomb bag',hint:'Carry one more bomb, up to three.'},
-    brake:{name:'Air Brake',hint:'Hold A, aim and let go. Three launches.'},
+    bomb:{name:'Bomb bag',stat:'capacity',max:3,hint:'One more A bomb at a time, up to 3.'},
+    basic:{name:'Basic bag',stat:'basicCapacity',max:4,hint:'One more B bomb at a time, up to 4.'},
+    reach:{name:'Blast boost',stat:'range',max:6,hint:'A reaches one square farther, up to 6.'},
+    wheel:{name:'Speed wheel',stat:'wheels',max:3,hint:'Roll 10% faster per wheel, up to 30%.'},
+    brake:{name:'Air Brake',hint:'Hold A to aim. Release to launch. Three uses.'},
     speed:{name:'Speed tonic',hint:'Roll faster for seven seconds.'},
     curse:{name:'Tar curse',hint:'Slows you down for four seconds.'}
   }
@@ -48,9 +51,12 @@
       gift(s.x+u*3,s.y+v*3,'brake')
     }
     gift(2,2,'bomb');gift(w-3,2,'bomb')
+    gift(2,4,'basic');gift(w-3,4,'basic')
+    gift(4,2,'reach');gift(w-5,2,'reach')
+    gift(cx-1,cy-1,'wheel')
     gift(cx-3,cy,'speed')
     gift(cx,cy-2,'curse')
-    const bags=['brake','bomb','speed','speed','bomb','curse']
+    const bags=['brake','bomb','basic','wheel','reach','speed','curse']
     const gap=[.39,.43,.46,.46,.4,.49][style]
     for(let i=0;i<=Math.floor(w*h/2);i++){
       const x=i%w,y=Math.floor(i/w),a=Math.abs(x-cx),b=Math.abs(y-cy)

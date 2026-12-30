@@ -109,8 +109,10 @@ kbd{display:inline-block;color:#080a1c;background:#ececef;font:bold 21px/1 var(-
 .ribbon .opt{height:75px;gap:8px;padding:8px 16px}
 .ribbon canvas{height:67px}
 .felt{background:repeating-linear-gradient(45deg,#075557 0 2px,#085d5f 2px 4px);padding:18px;display:flex;align-items:center;justify-content:center}
-.tray{display:grid;gap:3px}
-.well{margin:3px;border-radius:50%;color:#fffcaf;background:#043439;box-shadow:inset 0 6px 9px #030e22c4,0 2px 2px #50a59b;font:900 40px var(--wide);padding:7%}
+/* Keep square slots when the rack grows to eight columns before the fifth row. */
+.tray{display:grid;grid-template:repeat(var(--rows),minmax(0,1fr))/repeat(var(--cols),minmax(0,1fr));
+  width:min(calc(120px * var(--cols)),calc(524px * var(--cols) / var(--rows)));max-width:100%;aspect-ratio:var(--cols)/var(--rows)}
+.well{margin:4.5px;border-radius:50%;color:#fffcaf;background:#043439;box-shadow:inset 0 6px 9px #030e22c4,0 2px 2px #50a59b;font:900 40px var(--wide);padding:7%}
 .well canvas{width:100%;height:100%;display:block;filter:drop-shadow(1px 3px #00112488)}
 .well.selected{background:#1a2753;outline:4px solid #ffe847;z-index:1}
 .rack{gap:17px;align-items:stretch}
@@ -269,6 +271,7 @@ kbd{display:inline-block;color:#080a1c;background:#ececef;font:bold 21px/1 var(-
 #color-sample .avatar{font-size:56px}
 #color-sample b{font-size:33px;color:navy}
 .palette-track{position:relative;margin:43px 11px;display:flex;padding:4px;height:67px}
+.palette-track:has(.selected){outline:3px dotted navy;outline-offset:6px}
 .palette-track i{flex:1;box-shadow:inset 2px 0 #10122e30}
 #rainbow{position:absolute;inset:-15px 0;width:100%;height:96px;opacity:0;margin:0;cursor:ew-resize}
 #grip{position:absolute;width:40px;height:70px;top:-2px;margin-left:-20px;box-shadow:0 0 0 4px #161625,inset 0 0 0 4px white}

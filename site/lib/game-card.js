@@ -15,7 +15,7 @@
     const goal={
       return:'Press Space or pad A before a bank. Dodge the red stripe. Last ball rolling wins!',
       ground:'Cross the lit ring for a star, then score in either net. A hit costs you the star.',
-      fuse:'Tap Space or pad A to plant a bomb. Duck out of the cross! Last ball rolling wins.'
+      fuse:'A or Space drops a big bomb. B drops a basic bomb. Dodge the cross! Last ball wins.'
     }[r.mode]
     const field=()=>'<div class="paper plan-note"><h1>'+S.partyGames[r.mode].title+'</h1><p>'+goal+'</p></div>'+
       '<canvas width="708" height="348" id="preview-field"></canvas>'
@@ -36,7 +36,7 @@
     const hints=['Use Left and Right to pick a game. Press Enter or pad A to start.',
       r.rounds===1?'One round for the whole match!':'Play all '+r.rounds+' rounds. Whoever wins the most trophies takes the match.',
       r.court<0?'First up is '+S.tables[side].name+'. You’ll switch courts after each round.':'Choose Rotate to play a different court each round.',
-      r.mode==='fuse'?(r.plain?'Plain floor keeps the bombs and skips the pickups.':'Find brakes, extra bombs and speed tonics. Dodge the curse!'):
+      r.mode==='fuse'?(r.plain?'Both bombs work. No pickups.':'Stack bomb bags, blast boosts and speed wheels. Dodge the curse!'):
         r.plain?'Plain floor skips the tools and floor change.':'Look for tools eight seconds into the round.',
       'Start the match.','Change the lineup.','See the rules and items.','Leave Party and clear tonight’s tally.']
     const play=()=>S.kickoff()
@@ -83,11 +83,11 @@
      'Press Space or pad A before a bounce to lay a stripe. If you’re hit you’ll lose your star, but you’re back a second later.',
      'Score the most goals to win the trophy. Tied leaders each get one. No goals means a draw.'],
     ['Fuseball','Watch the cross!',
-     'Tap Space or pad A to drop a bomb. It comes back after the blast. Roll through bombs, turn a corner and stay off the cross.',
-     'A blast breaks one block in each direction. Steel stops it. Catch another bomb in the cross to set it off early.',
-     'Leave the stripes before they burn! Fuses speed up with 18 seconds left. Last ball wins. At the bell, count knockouts, then blocks.'],
+     'Tap A or Space for a big bomb. Tap B for a basic bomb that reaches one square each way, even while holding A. Both refill after the blast. Pause with +, Menu or Esc.',
+     'Roll through bombs. Tap early or hold toward a gap. An arrow shows your turn. Steel stops a blast. Bombs in the cross go off early.',
+     'Leave the stripes before the walls close or you’re out! Bounce off the new walls. Fuses speed up with 18 seconds left. Last ball wins. At the bell, count knockouts, then blocks.'],
     ['Fuseball pickups','Crack a block for a surprise',
-     'With an Air Brake, tap for a bomb or hold Space or pad A to stop. Aim with the stick, arrows or mouse. Release to launch!'],
+     'Bags, boosts and wheels stack until you’re out or the match ends. Tap once per bomb. The side panels show ready bombs and total slots.'],
     ['Stripe tools','Make the most of one tool',
      'A fresh pair appears at 8, 22 and 36 seconds. Roll over a tool to pick it up. You’ll use it automatically.',
      'Reach one together and you’ll both have to wait a second.'],
@@ -96,20 +96,19 @@
      'Plain floor skips the tools and switches. You can still put down a stripe.',
      'A warning near the end means the sidelines are coming in. The moving rails will push you back onto the court.']
   ]
-  function partyGuide(back,page=games.indexOf(P.rules.mode)){
+  function partyGuide(back,page=games.indexOf(P.rules.mode),index=1){
     S.desktop('How to play','Party')
     const [title,header,...lines]=info[page]
     const equipment=page===3?S.prizes:page===4?S.equipment:null
-    const toolList=equipment?'<div class="kit-list">'+Object.entries(equipment).map(([k,v])=>
+    const toolList=equipment?'<div class="kit-list'+(page===3?' fuse-kit':'')+'">'+Object.entries(equipment).map(([k,v])=>
       '<div><canvas width="54" height="54" data-kit="'+k+'"></canvas><b>'+esc(v.name)+'</b> '+esc(v.hint)+'</div>').join('')+'</div>':''
-    const flip=n=>partyGuide(back,(page+n+info.length)%info.length)
+    const flip=n=>partyGuide(back,(page+n+info.length)%info.length,U.index)
     panel('party-guide',()=>box(title,
       '<div class="paper rule-paper"><h1>'+header+'</h1>'+lines.map(s=>'<p>'+s+'</p>').join('')+toolList+'</div>'+
       '<div class="actions">'+button('Previous',()=>flip(-1))+button('Next',()=>flip(1))+button('Done',back)+'</div>',
       page+1+' / '+info.length),{
-      back,index:1,key(a){
-        if(a==='left'||a==='lb'){flip(-1);return true}
-        if(a==='right'||a==='rb'){flip(1);return true}
+      back,index,key(a){
+        if(a==='lb'||a==='rb'){flip(a==='lb'?-1:1);return true}
         return grid(a)
       }
     })
@@ -117,7 +116,7 @@
       const draw=page===3?S.fuseIcon:S.tool
       draw(el.getContext('2d'),el.dataset.kit,27,27,1.5)
     }
-    strip('Use Left and Right to turn the page.',key('Esc')+' Back')
+    strip('Choose Previous or Next to turn the page.',key('Q')+' '+key('E')+' Page',key('Esc')+' Back')
   }
   Object.assign(S,{partySetup,partyGuide})
 })()

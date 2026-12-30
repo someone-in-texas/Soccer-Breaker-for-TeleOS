@@ -10,6 +10,10 @@
   const playerName=a=>a.cpu?'CPU '+a.num:esc(a.player.name)
   const tag=a=>'<span class="seat-tag'+(a.cpu?' cpu':'')+'" style="--ink:'+S.inks[a.num-1]+'">'+a.num+'</span>'
   const face=(skin,size=68)=>'<canvas data-shirt="'+skin+'" width="144" height="144" style="width:'+size+'px;height:'+size+'px"></canvas>'
+  const portrait=p=>'<span class="file-icon" title="Player icon">'+S.icon(p)+'</span>'
+  const uniform=s=>'<div class="paper uniform">'+tag(s)+face(s.skin,130)+
+    '<b>Ball · '+esc(S.skins[s.skin].name)+'</b>'+
+    (s.player?'<div class="file-name">'+portrait(s.player)+'<span class="name">'+playerName(s)+'</span></div>':'')+'</div>'
   function shirts(){
     for(const canvas of U.front.querySelectorAll('[data-shirt]'))S.drawSkin(canvas,Number(canvas.dataset.shirt))
   }
@@ -127,13 +131,13 @@
       lobby(8)
     }
     S.desktop('Choose an opponent','Party')
-    panel('computer',()=>box(prev?'Computer player':'Add computer',
-      '<div class="opponent"><div class="paper uniform">'+tag(d)+face(d.skin,130)+'<b>'+esc(S.skins[d.skin].name)+'</b></div>'+
-      '<div class="stack"><p>How tough do you want the opposition?</p>'+
+    panel('computer',()=>box(prev?'Edit CPU':'Add CPU',
+      '<div class="opponent">'+uniform(d)+
+      '<div class="stack"><p>Choose the CPU difficulty.</p>'+
       button('<span data-prev>◀</span><b>'+S.cpuNames[d.cpu-1]+'</b><span>▶</span>',()=>choose(U.pointerBack?-1:1),'btn adjust')+
       '<div class="skills">'+S.cpuNames.map((a,i)=>'<b class="'+(d.cpu===i+1?'now':'')+'">'+a+'</b>').join('')+'</div>'+
-      button('Choose ball',change)+'</div></div><div class="actions">'+button(prev?'Done':'Add player',save)+
-      (prev?button('Drop player',()=>drop(prev)):'')+button('Cancel',back)+'</div>','Player '+d.num),{
+      button('Choose ball',change)+'</div></div><div class="actions">'+button(prev?'Done':'Add CPU',save)+
+      (prev?button('Drop CPU',()=>drop(prev)):'')+button('Cancel',back)+'</div>','CPU '+d.num),{
       index,back,pointer:owner().device==='desk',key(a,id){
         if(id!==owner().device)return true
         if(U.index===0){
@@ -142,8 +146,8 @@
         }
         return grid(a)
       },focus:i=>strip(['Use Left and Right to change the level. Press Enter or pad A when you’re ready.',
-        'Pick this player’s ball.',prev?'Keep the changes.':'Add this player to the lineup.',
-        ...(prev?['Remove this player.']:[]),'Return to Players.'][i])
+        'Pick the CPU’s ball.',prev?'Keep the changes.':'Add this CPU to the lineup.',
+        ...(prev?['Remove this CPU.']:[]),'Return to Players.'][i])
     })
     shirts()
     U.onLoss=lostLobby
@@ -155,7 +159,7 @@
     const more=humanCount()>1
     S.desktop('Change players','Party')
     panel('edit-seat',()=>box('Player '+s.num,
-      '<div class="opponent"><div class="paper uniform">'+tag(s)+face(s.skin,130)+S.identity(s.player)+'</div><div class="stack">'+
+      '<div class="opponent">'+uniform(s)+'<div class="stack">'+
       button('Choose ball',()=>pickBall(device,s.skin,n=>{s.skin=n;back()},back))+
       button('Change player',()=>join(device,false,s))+
       button('Change controller',()=>replace(s,back))+
@@ -172,8 +176,10 @@
   function occupied(a){
     const old=P.missing.has(a.num)||(!a.cpu&&a.device!=='desk'&&!U.pads[a.device])
     const legend=a.cpu?S.cpuNames[a.cpu-1]:old?'Reconnect':deviceName(a.device)
-    return button(tag(a)+face(a.skin,70)+'<span class="seat-card">'+
-      (a.player?S.identity(a.player):'<b>CPU '+a.num+'</b>')+'<small>'+legend+(a.num===P.host?'  •  Host':'')+'</small></span>',
+    const ball=esc(S.skins[a.skin].name)
+    return button(tag(a)+(a.player?portrait(a.player):'')+'<span class="seat-card">'+
+      '<b class="name">'+playerName(a)+'</b><small>'+legend+(a.num===P.host?'  •  Host':'')+'</small></span>'+
+      '<span class="match-ball" role="img" aria-label="Ball, '+ball+'" title="'+ball+'">Ball'+face(a.skin,68)+'</span>',
       id=>old&&a.num!==P.host?editSeat(a,id):old?replace(a,()=>lobby()):editSeat(a,id),'btn person'+(old?' unplugged':''))
   }
   function missingSeats(){
@@ -218,8 +224,8 @@
         }
         return grid(a)
       },
-      focus:i=>strip(i<8?(arrange[i]?'Select a player to change their ball or take them out.':people===4?'Add a computer player.':'Press A on another controller to join in.'):
-        i===8?(n<2?'Bring in a friend or add a CPU to start.':'Choose a game, a court and the number of rounds.'):i===9?'Pick a level for each computer player.':
+      focus:i=>strip(i<8?(arrange[i]?.cpu?'Change the CPU’s difficulty or ball, or drop it.':arrange[i]?'Select a player to change their ball or take them out.':people===4?'Add a CPU.':'Press A on another controller to join in.'):
+        i===8?(n<2?'Bring in a friend or add a CPU to start.':'Choose a game, a court and the number of rounds.'):i===9?'Choose a difficulty and a ball for the CPU.':
         i===10?'Up to four people can play at once.':'Leaving clears tonight’s tally.',key('Esc')+' Back')
     })
     U.onLoss=lostLobby;shirts()

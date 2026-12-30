@@ -69,7 +69,7 @@
       action(source)
     }
     panel('confirm',()=>box(title,'<div class="paper"><p>'+text+'</p></div><div class="actions">'+
-      button('Cancel',()=>back())+button(yes,commit,'btn',files?'data-teleos-windowed':'')+'</div>'),{back:()=>back(),columns:2})
+      button('Cancel',()=>back())+button(yes,commit,'btn',files?'data-teleos-windowed':'')+'</div>'),{back:()=>back(),key:grid})
     strip(files?hint:'Choose Cancel to go back.')
   }
   function profiles(label,choose,back=home,settings={}){

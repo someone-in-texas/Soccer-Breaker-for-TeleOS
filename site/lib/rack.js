@@ -19,7 +19,6 @@
     const {cols,rows,cells}=S.tray(db)
     const {order,hints}=db.data.rack
     const mystery=S.skins.slice(13).find(v=>!order.includes(v.key))
-    const side=Math.floor(Math.min(117,503/rows))
     function update(i){
       const skin=cells[i]?.skin
       if(i>=cells.length){strip('Keep your current ball.',key('Esc')+' Back');return}
@@ -36,7 +35,7 @@
       db.save()
     }
     panel('rack',()=>box('Ball Rack','<div class="row rack">'+
-      '<div class="felt inset"><div class="tray" style="grid-template:repeat('+rows+','+side+'px)/repeat('+cols+','+side+'px)">'+
+      '<div class="felt inset"><div class="tray" style="--cols:'+cols+';--rows:'+rows+'">'+
       cells.map(({x,y,skin})=>button(skin?'<canvas width="128" height="128" data-ball="'+skin.id+'"></canvas>':'?',
         skin?src=>choose(skin.id,src):hint,'well','style="grid-area:'+(y+1)+'/'+(x+1)+'" aria-label="'+(skin?.name||'Mystery ball')+'"')).join('')+
       '</div></div><div class="rack-side"><div class="paper preview"><div id="brand"></div><h1 id="brand-name"></h1><div id="finish"></div>'+

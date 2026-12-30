@@ -37,7 +37,8 @@
       const cx=x+50
       const trophies=m?.rows.find(v=>v.num===a.num)?.trophies||0
       if(!a.alive)fill(c,'#0b1520c0',x,y+6,100,tall-6)
-      badge(c,a.num,a.cpu,cx,y+43,1.43,!a.alive)
+      const fuse=g.mode==='fuse'
+      badge(c,a.num,a.cpu,cx,y+(fuse?27:43),fuse?1.08:1.43,!a.alive)
       if(!a.alive){
         label(c,'OUT',cx,y+89,20,'#ffac9f',null)
         label(c,a.causes.length?'by '+a.causes.join('+'):'Edge',cx,y+110,17,paper,null)
@@ -54,7 +55,8 @@
         fill(c,mint,cx-31,y+94,62*n,7)
       }else label(c,'READY',cx,y+95,17,mint,null)
       if(!g.exhibition){
-        trophy(c,cx-17,y+141,.96);label(c,String(trophies),cx+17,y+142,24,paper,null)
+        const ty=y+(fuse?159:141)
+        trophy(c,cx-17,ty,fuse?.78:.96);label(c,String(trophies),cx+17,ty+1,fuse?21:24,paper,null)
       }
     }
     if(g.exhibition)fill(c,'#030d24',x,4*tall,100,4)
@@ -116,7 +118,16 @@
         polygon(c,navy,[-6,-9,12,0,-6,9])
         polygon(c,'#62fff5',[-3,-5,7,0,-3,5])
         c.restore()
-      }else ball(c,b,g.t,1,inks[p.num-1])
+      }else{
+        ball(c,b,g.t,1,inks[p.num-1])
+        // Show a pending turn on the ball itself, clear of the next aisle.
+        if(g.mode==='fuse'&&!p.cpu&&p.buffer){
+          const [x,y]=S.axes[p.buffer.dir]
+          c.save();c.translate(b.x,b.y);c.rotate(Math.atan2(y,x))
+          S.wedge(c,13,0,inks[p.num-1])
+          c.restore()
+        }
+      }
     }
     const live=order.filter(p=>p.alive&&!p.back)
     for(const p of live){

@@ -142,6 +142,7 @@
           S.direct(ball,a)
           app.owner=s
           if(a==='left'||a==='right')move(a)
+          else U.grid(a)
           return true
         }
         if(a==='lb'||a==='rb'){move(a);return true}

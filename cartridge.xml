@@ -2,14 +2,14 @@
 <cartridge schema="1" id="games.soccer-breaker">
   <title>Soccer Breaker: Rebound</title>
   <developer>someone-in-texas</developer>
-  <version>1.1.1</version>
+  <version>1.2.0</version>
   <updatePolicy>version</updatePolicy>
   <repository>https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS</repository>
-  <updated>2026-12-29</updated>
+  <updated>2026-12-30</updated>
   <genre>Arcade</genre>
   <players min="1" max="4"/>
   <description>One tap sets the ball rolling. Crack a tile, bounce back and steer through the gap! Find your way through 100 rooms, chase gold on 96 Arcade cards or challenge friends to a match on the same screen.</description>
-  <controls>Tap an arrow, the D-pad or the left stick to turn. Enter or A chooses. Space or A uses an item. Escape or Menu pauses. Press F1 or View for help during solo play.</controls>
+  <controls>Tap an arrow, the D-pad or the left stick to turn. Enter or A chooses. Space or A uses an item. In Fuseball, B drops a basic bomb. Escape, Menu or + pauses. Press F1 or View for help during solo play.</controls>
   <runtime type="web" root="site" entry="index.html" viewportWidth="1440" network="offline" suspension="managed"/>
   <portableSaves api="1" model="shared" slots="1" schema="1" validator="scorebook-v1.json"/>
   <input gamepads="standard"/>
@@ -21,7 +21,7 @@
     <screenshot src="site/journal/front-porch.png" caption="Go straight for the door or take a detour for both stars on the Front Porch."/>
     <screenshot src="site/journal/tap-test.png" caption="Play the organ by rolling over the numbered pads in order."/>
     <screenshot src="site/journal/first-battle.png" caption="Watch the chutes and dodge Targ’s rollers while the clock counts down."/>
-    <screenshot src="site/journal/rink-night.png" caption="Duck around a corner before the bombs go off in Fuseball."/>
+    <screenshot src="site/journal/rink-night.png" caption="Turn down the aisle to dodge a basic bomb at Rink Night in Fuseball."/>
     <requirement>Use a keyboard and mouse or a standard controller. Each extra player needs a controller.</requirement>
     <detail name="Campaign">Save your place in a player file. Revisit cleared rooms in Practice to earn clean sweep stars.</detail>
     <detail name="Party">One to four people on six courts. Add computer opponents for up to eight balls.</detail>

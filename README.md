@@ -20,7 +20,7 @@ You can also use **Add Game → Add Manually… → From GitHub** in a window. P
 https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS
 ```
 
-For a local copy, [download the game ZIP](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/download/v1.1.1/Soccer-Breaker-Rebound-1.1.1.zip), unzip it and use **Add Manually… → Choose Local** to select the `soccer-breaker` folder. You can also open `site/index.html` in a desktop browser. Each browser and TeleOS keep separate saves. Install just one copy in your TeleOS library.
+For a local copy, [download the game ZIP](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/download/v1.2.0/Soccer-Breaker-Rebound-1.2.0.zip), unzip it and use **Add Manually… → Choose Local** to select the `soccer-breaker` folder. You can also open `site/index.html` in a desktop browser. Each browser and TeleOS keep separate saves. Install just one copy in your TeleOS library.
 
 ## Your first match
 
@@ -33,14 +33,22 @@ Choose **Campaign**, pick **New File** and give yourself a name to save your pla
 
 ## Pass the controllers
 
-Up to four people share a screen. Use one keyboard and mouse with up to three controllers, or give everyone a controller. Press **A** on a free controller or **Enter** at the keyboard to join. Computer players can fill the court up to eight balls.
+Up to four people share a screen. Use one keyboard and mouse with up to three controllers, or give everyone a controller. Press **A** on a free controller or **Enter** at the keyboard to join. Choose **Add CPU** to fill the court up to eight balls. Your framed icon sits beside your name. Look on the right for the ball you’ll play with.
 
 | Ground Rules | Fuseball |
 | --- | --- |
-| ![Four balls race for a glowing ring in the Roof Garden.](site/journal/roof-garden.png) | ![Three bombs count down between cracked glass panels at Rink Night.](site/journal/rink-night.png) |
-| Take the lit ring to earn a star, then score in either net. | Plant a bomb, turn the corner and watch for a chain reaction. Find an Air Brake for three chances to stop and aim. |
+| ![Four balls race for a glowing ring in the Roof Garden.](site/journal/roof-garden.png) | ![Player 1 turns down an aisle as a basic bomb goes off behind the ball at Rink Night.](site/journal/rink-night.png) |
+| Take the lit ring to earn a star, then score in either net. | Plant a bomb and turn clear of its cross. Get off the stripes before the court shrinks, then bounce off the new walls. |
 
 In **Return Match**, arm your shot just before a bounce. Get off the red stripe before the third knock. All three games share six courts.
+
+### Fuseball tips
+
+Tap up to a square and a half early or hold toward the next gap. An arrow on your ball shows the queued turn. Let go after the turn or bounce.
+
+Tap **A** or **Space** for a big bomb. Tap **B** for a basic bomb that reaches one square each way. B still works when all your big bombs are out or you’re holding an Air Brake. Each type has its own 0.3-second cooldown. Drop one bomb per tap on an empty square. Its slot refills when it explodes.
+
+Pick up bags to hold up to three big bombs and four basic bombs at once. Each blast boost adds a square to your big bombs, from three up to six in each direction. Each speed wheel adds 10% to your rolling speed, up to 30%. These upgrades carry over between rounds until you’re knocked out or the match ends.
 
 ## Controls
 
@@ -49,9 +57,10 @@ In **Return Match**, arm your shot just before a bounce. Get off the red stripe 
 | Turn | Tap arrows or WASD, or click beside the ball | D-pad or left stick |
 | Choose | Enter or click | A |
 | Use an item or arm a shot | Space or right click | A |
+| Drop a basic bomb in Fuseball | B or Backspace | B |
 | Air Brake | Hold Space, aim with mouse or arrows, release | Hold A, aim with the stick, release |
 | Change ball after a clear | X | X |
-| Back | Escape or Backspace | B |
+| Back in menus | Escape or Backspace | B |
 | Pause | Escape or P | Menu or + |
 | How to Play in solo play | F1 | View or − |
 

@@ -3,7 +3,7 @@
   const S=globalThis.SB,F=S.fuse
   const {fill,polygon,dot,line,label,inks,clamp}=S
   const ink='#080f2a',white='#fffef0',gold='#ffdf46',mint='#65fcef'
-  const chip={brake:mint,bomb:gold,curse:'#d294ff',speed:'#89fc71'}
+  const chip={brake:mint,bomb:gold,basic:'#66deff',reach:'#ff9539',wheel:'#89adff',curse:'#d294ff',speed:'#89fc71'}
   function icon(c,kind,x,y,size=1){
     c.save();c.translate(x,y);c.scale(size,size)
     if(kind==='bomb'){
@@ -13,6 +13,24 @@
       dot(c,ink,-1,2,11);dot(c,'#4c5278',-2,1,8.1);dot(c,'#1a2146',0,3,7)
       fill(c,white,-7,-3,4,3);fill(c,'#8996c7',-7,1,2,2)
       line(c,gold,[2,0,2,7],2.2);line(c,gold,[-1.5,3.5,5.5,3.5],2.2)
+    }else if(kind==='basic'){
+      // Paired blue charges match the little bombs on the court.
+      for(const [dx,dy]of [[5,-4],[-5,5]]){
+        line(c,white,[dx,dy-6,dx+2,dy-10,dx+6,dy-10],2)
+        dot(c,gold,dx+6,dy-10,2)
+        dot(c,ink,dx,dy,9);dot(c,chip.basic,dx,dy,7);dot(c,'#114a98',dx,dy,5)
+        dot(c,white,dx-2,dy-2,2)
+      }
+    }else if(kind==='reach'){
+      for(let i=0;i<4;i++){
+        c.rotate(Math.PI/2)
+        polygon(c,chip.reach,[-6,-7,0,-14,6,-7,3,-7,3,0,-3,0,-3,-7])
+      }
+      dot(c,ink,0,0,6);dot(c,gold,0,0,4);dot(c,white,0,0,2)
+    }else if(kind==='wheel'){
+      fill(c,white,-15,-6,10,3);fill(c,chip.wheel,-16,0,12,3);fill(c,white,-12,6,8,2)
+      dot(c,ink,3,0,12);dot(c,chip.wheel,3,0,10);dot(c,ink,3,0,7)
+      line(c,white,[0,-5,6,0,0,5],3)
     }else if(kind==='brake'){
       // An aqua brake disc with two deep slots and a release arrow.
       dot(c,ink,0,0,13);dot(c,white,0,0,11);dot(c,'#10bbb7',0,1,10)
@@ -41,17 +59,30 @@
     c.restore()
   }
   function rail(c,p,g,x,y){
-    const n=F.available(g,p),hot=p.fast>g.t||p.slow>g.t
-    fill(c,ink,x-43,y+77,86,47)
-    icon(c,'bomb',x-31,y+90,.72)
-    label(c,String(n),x-12,y+91,19,n?gold:white,null)
-    icon(c,'brake',x+11,y+90,.69)
-    label(c,String(p.brakes),x+30,y+91,19,p.brakes?mint:white,null)
-    label(c,'×',x-32,y+113,23,'#ff8876',null)
-    label(c,String(p.hits),x-12,y+113,18,white,null)
-    c.drawImage(S.house.covers[g.map.cover],x+1,y+104,16,16)
-    label(c,String(p.cleared),x+30,y+113,17,white,null)
-    if(hot)icon(c,p.fast>g.t?'speed':'curse',x+31,y+60,.85)
+    if(p.fast>g.t||p.slow>g.t)icon(c,p.fast>g.t?'speed':'curse',x-34,y+28,.88)
+    if(p.brakes){
+      icon(c,'brake',x+34,y+24,.85)
+      for(let i=0;i<p.brakes;i++)fill(c,mint,x+24+i*7,y+38,5,4)
+    }
+    fill(c,ink,x-44,y+54,88,g.exhibition?70:91)
+    for(const basic of [false,true]){
+      const cy=y+(basic?89:66),color=basic?chip.basic:gold
+      const n=F.available(g,p,basic),max=basic?p.basicCapacity:p.capacity
+      const wait=(basic?p.basicReload:p.reload)-g.t
+      dot(c,color,x-29,cy,10)
+      label(c,basic?'B':'A',x-29,cy+1,16,ink,null)
+      label(c,n+' / '+max,x+10,cy+1,18,n?white:'#9da8be',null)
+      if(wait>0)fill(c,color,x-14,cy+9,50*(1-wait/F.reload),2)
+    }
+    icon(c,'reach',x-33,y+112,.74)
+    label(c,String(p.range),x-13,y+113,17,white,null)
+    icon(c,'wheel',x+9,y+112,.74)
+    label(c,String(p.wheels),x+31,y+113,17,white,null)
+    if(g.exhibition)return
+    label(c,'×',x-33,y+134,23,'#ff8876',null)
+    label(c,String(p.hits),x-13,y+135,17,white,null)
+    c.drawImage(S.house.covers[g.map.cover],x+1,y+126,16,16)
+    label(c,String(p.cleared),x+31,y+135,16,white,null)
   }
   function signs(g){
     const marks=g.bombs.map(b=>({...b,w:15,h:15,teeth:true}))
@@ -68,6 +99,15 @@
   function placed(c,g,b){
     const left=b.fire-g.t,f=left/(b.fire-b.born)
     const col=left>45?gold:left>20?'#ff963e':'#ff4024'
+    if(b.basic){
+      dot(c,ink,b.x,b.y,12)
+      ring(c,b.x,b.y,10,left>45?chip.basic:col,f,2.5)
+      dot(c,inks[b.owner-1],b.x,b.y,7.5)
+      label(c,String(b.owner),b.x,b.y+1,13,ink,null)
+      line(c,white,[b.x+6,b.y-9,b.x+9,b.y-13,b.x+12,b.y-11],2)
+      dot(c,chip.basic,b.x+12,b.y-11,2.5)
+      return
+    }
     dot(c,ink,b.x,b.y,15)
     ring(c,b.x,b.y,12.5,col,f,3)
     if(b.owner){
@@ -119,16 +159,25 @@
       }
     }
   }
-  function border(c,m,stage,hot){
+  function border(c,m,stage,sealed){
     const {x,y}=stage,w=m.w*32,h=m.h*32,dx=x*32,dy=y*32
     c.save();c.beginPath()
     c.rect(0,0,w,h);c.rect(dx,dy,w-2*dx,h-2*dy);c.clip('evenodd')
-    fill(c,hot?'#350c21f2':'#ae26263f',0,0,w,h)
-    for(let i=-h;i<w;i+=25)line(c,hot?'#a22230':'#fea71f66',[i,0,i+h,h],8)
-    c.lineWidth=hot?9:6;c.strokeStyle=hot?'#ff5222':gold
-    c.strokeRect(dx,dy,w-2*dx,h-2*dy)
+    fill(c,sealed?'#07152bf5':'#ae26263f',0,0,w,h)
+    for(let i=-h;i<w;i+=25)line(c,sealed?'#132942':'#fea71f66',[i,0,i+h,h],8)
+    if(sealed){
+      // The bright inner seam is the same edge used by the physics.
+      S.house.frame(c,dx-13,dy-13,w-2*dx+26,h-2*dy+26,13,'#557488','#c1eaff',ink)
+      c.lineWidth=4;c.strokeStyle=mint
+      c.strokeRect(dx-2,dy-2,w-2*dx+4,h-2*dy+4)
+      for(let u=dx+16;u<w-dx;u+=32)for(const v of [dy-8,h-dy+8])S.house.pill(c,u,v,3)
+      for(let v=dy+16;v<h-dy;v+=32)for(const u of [dx-8,w-dx+8])S.house.pill(c,u,v,3)
+    }else{
+      c.lineWidth=6;c.strokeStyle=gold
+      c.strokeRect(dx,dy,w-2*dx,h-2*dy)
+    }
     c.restore()
-    if(!hot){
+    if(!sealed){
       for(let u=dx+16;u<w-dx;u+=96)for(const a of [dy-15,h-dy+15])label(c,'!',u,a,23,gold)
       for(let v=dy+16;v<h-dy;v+=96)for(const a of [dx-15,w-dx+15])label(c,'!',a,v,23,gold)
     }

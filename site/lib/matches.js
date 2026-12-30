@@ -38,6 +38,10 @@
     const i=court<0?(m.rotation+index)%S.tables.length:court
     const g=S.openPlay(m.seats,{mode,plain,court:i,round:m.rotation+index,
       seed:(m.seed^Math.imul(0x6c8e9cf5,index+1))>>>0})
+    if(m.nextGear){
+      for(const p of g.players)Object.assign(p,m.nextGear[p.num])
+      delete m.nextGear
+    }
     m.current=g
     return g
   }
@@ -55,6 +59,10 @@
     m.time+=time
     m.scores.push({court:g.map.style,wins:wins.slice(),time})
     m.current=null
+    if(g.mode==='fuse'&&m.scores.length<m.rules.rounds){
+      m.nextGear={}
+      for(const p of g.players)if(p.alive)m.nextGear[p.num]=S.fuse.gear(p)
+    }
     if(m.scores.length===m.rules.rounds){
       m.complete=true
       m.rows.sort((a,b)=>b.trophies-a.trophies||a.num-b.num)

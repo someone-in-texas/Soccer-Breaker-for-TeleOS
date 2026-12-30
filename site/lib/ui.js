@@ -56,9 +56,9 @@
   function box(title,body,sub=''){
     return '<section class="panel" role="dialog" aria-label="'+esc(title)+'"><div class="bar"><img alt="" src="art/ball.svg">'+esc(title)+'<span>'+sub+'</span></div><div class="pad">'+body+'</div></section>'
   }
+  const choice=fn=>'data-choice="'+(ui.buttons.push(fn)-1)+'"'
   function button(text,fn,classes='btn',attrs=''){
-    const index=ui.buttons.push(fn)-1
-    return '<button type="button" data-choice="'+index+'" class="'+classes+'" '+attrs+'>'+text+'</button>'
+    return '<button type="button" '+choice(fn)+' class="'+classes+'" '+attrs+'>'+text+'</button>'
   }
   function select(i,quiet=false){
     const prev=ui.nodes[ui.index],target=ui.nodes[i]
@@ -74,10 +74,10 @@
     ui.view=view;ui.buttons=[];ui.index=-1;ui.typing=null
     ui.onMute=null;ui.activity=null;ui.wake=null
     ui.onKey=options.key;ui.onBack=options.back
-    ui.onFocus=options.focus;ui.columns=options.columns||1
+    ui.onFocus=options.focus
     ui.onPoint=options.point
     front.innerHTML=render()
-    ui.nodes=Array.from(front.querySelectorAll('button[data-choice]'))
+    ui.nodes=Array.from(front.querySelectorAll('[data-choice]'))
     const pointer=()=>options.pointer!==false&&accepted('desk')
     for(const el of ui.nodes){
       const i=+el.dataset.choice
@@ -85,6 +85,7 @@
       el.onpointerdown=e=>{if(!pointer())e.preventDefault()}
       el.onpointermove=e=>{if(e.pointerType!=='touch'&&pointer()&&ui.index!==i)select(i)}
       el.onfocus=()=>{if(pointer())select(i)}
+      if(el.type==='range')continue // Dragging a slider never confirms the dialog.
       el.onclick=e=>{
         if(e.pointerType==='touch'||!pointer())return
         ui.pointerOk=true;ui.pointerBack=e.target.hasAttribute('data-prev')
@@ -96,22 +97,24 @@
     select(Math.max(0,Math.min(options.index??0,ui.nodes.length-1)),true)
     setText('notice',front.querySelector('.bar')?.textContent||$('caption').textContent)
   }
-  // Follow actual positions for irregular rows (Guest, on-screen keyboard, rack).
+  // Stay in the row on Left/Right. On Up/Down pick the closest column
+  // in the adjacent row, even if the row below it lines up better.
   function grid(action){
     const dir=S.axes[action]
     if(!dir||ui.index<0)return false
     const [dx,dy]=dir,at=ui.nodes[ui.index].getBoundingClientRect()
-    let nearest=Infinity,index=ui.index
+    let nearest=Infinity,offset=Infinity,index=ui.index
     ui.nodes.forEach((node,i)=>{
       if(i===ui.index)return
       const r=node.getBoundingClientRect()
+      const sameRow=r.top<at.bottom&&r.bottom>at.top
+      if(sameRow!==!!dx)return
       const x=r.x+r.width/2-at.x-at.width/2,y=r.y+r.height/2-at.y-at.height/2
       const along=x*dx+y*dy,side=Math.abs(x*dy-y*dx)
-      if(along<=1)return
-      const d=along+side*2.7
-      if(d<nearest){index=i;nearest=d}
+      if(along<=0)return
+      if(along<nearest||along===nearest&&side<offset){index=i;nearest=along;offset=side}
     })
-    select(index)
+    if(index!==ui.index)select(index)
     return true
   }
   function handle(action,source='desk',extra=null){
@@ -140,7 +143,7 @@
       ui.onBack?.(source)
     }else{
       const len=ui.nodes.length
-      const step={left:-1,right:1,up:-ui.columns,down:ui.columns,next:1,prior:-1}[action]
+      const step={left:-1,right:1,up:-1,down:1,next:1,prior:-1}[action]
       if(len&&step)select((ui.index+step+len)%len)
     }
   }
@@ -177,7 +180,8 @@
     }
     if(ui.view==='title')ui.activity?.()
     if(ui.typing?.(e)){e.preventDefault();return}
-    const action=e.code==='Tab'?(e.shiftKey?'prior':'next'):(S.db?.data?.options.keys?.[e.code]??map[e.code])
+    const basic=e.code==='KeyB'&&ui.view==='match'&&S.partyState?.live?.g.mode==='fuse'
+    const action=e.code==='Tab'?(e.shiftKey?'prior':'next'):(S.db?.data?.options.keys?.[e.code]??(basic?'basic':map[e.code]))
     if(!action)return
     e.preventDefault()
     if(e.repeat||keys.has(e.code))return
@@ -188,7 +192,8 @@
   ui.released=id=>{
     if(id==='desk')return !keys.size
     const axes=ui.axes[id]||[]
-    return !Object.keys(ui.hold[id]||{}).length&&!(Math.max(Math.abs(axes[0]||0),Math.abs(axes[1]||0))>.34)
+    return !Object.keys(ui.hold[id]||{}).length&&
+      (S.db.data.options.padOnly||Math.max(Math.abs(axes[0]||0),Math.abs(axes[1]||0))<.35)
   }
   const before={}
   ui.pads={};ui.axes={};ui.hold={};ui.motors={}
@@ -219,7 +224,8 @@
         if(ax>ay+diff)stick=x<0?'left':'right'
         else if(ay>ax+diff)stick=y<0?'up':'down'
       }
-      if(down.up||down.down||down.left||down.right||S.freeStick?.(id))stick='lock'
+      // A neutral stick during a D-pad press has already been released.
+      if(down.up||down.down||down.left||down.right||S.freeStick?.(id))stick=Math.max(ax,ay)>=.35?'lock':null
       if(prior.stick==='lock'&&Math.max(ax,ay)>=.35)stick='lock'
       if(stick&&stick!=='lock'&&!S.db?.data.options.padOnly)down[stick]=true
       if(down.left&&down.right){delete down.left;delete down.right}
@@ -289,6 +295,6 @@
     }
     requestAnimationFrame(frame)
   }
-  Object.assign(ui,{hide,$,esc,pad,num,timer,key,grid,heading,strip,box,button,select,panel,handle,fitField,run:()=>requestAnimationFrame(frame)})
+  Object.assign(ui,{hide,$,esc,pad,num,timer,key,grid,heading,strip,box,choice,button,select,panel,handle,fitField,run:()=>requestAnimationFrame(frame)})
   S.ui=ui
 })()

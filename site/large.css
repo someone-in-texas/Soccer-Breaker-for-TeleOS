@@ -22,6 +22,7 @@ html.large body{font-size:29px}
 .large .members{grid-template-columns:repeat(4,309px)}
 .large .member small{font-size:21px}
 .large .seat-card>.name,.large .recap>b,.large .indexcard{font-size:27px}
+.large .roster{grid-template-columns:repeat(2,602px)}
 .large .seat-card small,.large .recap.labels,.large .labels>b,
 .large .check-players>div>span:last-child{font-size:23px}
 .large .card-list{grid-template-columns:repeat(3,426px)}

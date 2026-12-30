@@ -36,7 +36,7 @@
      'Look over the rules before you start. Some cards count turns. A few in the <b>Lab</b> even let you aim in any direction. Pick Records on the card to see who’s ahead.'],
     ['Party','Move over a little','party',
      'To join, press A on a free controller or Enter on the keyboard. Up to four people can play. Add computer players for a full house of eight.',
-     'Tap Space or pad A to arm a stripe or drop a <b>Fuseball</b> bomb. Get clear before it goes off! See <b>How to play</b> in Match Setup for each game.'],
+     'Tap Space or pad A to arm a stripe or drop a big <b>Fuseball</b> bomb. Press B for a basic bomb in Fuseball. See <b>How to play</b> in Match Setup.'],
     ['The club','Whose ball is it, anyway?','club',
      'Every ball in the rack is fair game. They’re all the same size and they all roll alike. Pick the <b>?</b> for a clue.',
      'Your player file keeps your place in Campaign and your best Arcade scores. Guests can set records, too.',

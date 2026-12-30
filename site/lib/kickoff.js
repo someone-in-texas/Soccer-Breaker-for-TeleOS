@@ -79,22 +79,27 @@
       const drop=!g.last&&t<S.fuse.close
       if(live.some(p=>p.press&&t-p.press.start>=S.fuse.hold))note='Aim, then release to launch!'
       else if(g.last)note='One left. Watch the last blast!'
-      else if(next&&t>=next.at-S.fuse.warning)note='Move in! The stripes burn next.'
+      else if(next&&t>=next.at-S.fuse.warning)note='Get off the stripes! Walls closing.'
+      else if(g.stage&&t-g.map.rim.at<90)note='Bounce off the new walls!'
       else if(t>=S.fuse.close)note='Last blasts! KOs break ties.'
       else if(t>=S.fuse.fastAt-120&&t<S.fuse.fastAt)note='Fast fuses in '+Math.ceil((S.fuse.fastAt-t)/60)+'…'
-      else if(notice?.why==='empty')note='P'+notice.num+' · Reloads after the blast!'
-      else if(notice?.why==='heat')note='P'+notice.num+' rolled into the heat!'
+      else if(notice?.why==='empty')note='P'+notice.num+' · '+(notice.basic?'B':'A')+' refills after the blast.'
+      else if(notice?.why==='occupied')note='P'+notice.num+' · Move to an empty square.'
+      else if(notice?.why==='heat')note='P'+notice.num+' was outside the wall!'
       else if(notice?.why==='blast')note='P'+notice.num+' got caught in the blast!'
       else if(notice&&S.prizes[notice.why]&&live.some(p=>p.num===notice.num)){
         const a=S.prizes[notice.why]
-        const effect={bomb:'Extra slot',brake:'3 launches',speed:'7 seconds',curse:'Slow for 4 s'}
+        const p=live.find(p=>p.num===notice.num)
+        const effect={bomb:p.capacity+' A slots',basic:p.basicCapacity+' B slots',reach:p.range+' squares',
+          wheel:'+'+p.wheels*10+'%',brake:'3 launches',speed:'7 seconds',curse:'Slow for 4 s'}
         note='P'+notice.num+' · '+a.name+' · '+effect[notice.why]
       }else if(t<240)note='Dodge the cross before it blows!'
       else if(g.stage)note='At the bell, KOs then blocks.'
       else note='Roll through bombs. Use cover.'
       const trigger=padOnly?key('A'):humans().length>1?key('Space / A'):key('Space')
-      const action=drop?(hasBrake?' Tap bomb · Hold brake':' Drop bomb'):hasBrake?' Hold to brake':''
-      strip(note,...(action?[trigger+action]:[]),key(padOnly?'Menu':'Esc','Menu')+' Time out')
+      const action=drop?(hasBrake?' Bomb · Hold brake':' Big bomb'):hasBrake?' Hold brake':''
+      const basicKey=!padOnly&&S.db.data.options.keys.KeyB?key('Backspace','B'):key('B')
+      strip(note,...(action?[trigger+action]:[]),...(drop?[basicKey+' Basic']:[]),key(padOnly?'Menu / +':'Esc','Menu / +')+' Pause')
       return
     }
     const notice=g.notice.at(-1),h=g.show
@@ -122,6 +127,9 @@
   function input(a,id,xy){
     const l=P.live,g=l.g
     const seat=D.seatOf(id)
+    // Back is physical B on both pad layouts. Backspace also works when
+    // the keyboard player has assigned B to another action in Extra keys.
+    if(g.mode==='fuse'&&a==='back')a='basic'
     if(a==='pause'||a==='back'||a==='help'){
       if((seat||id==='desk')&&l.phase!=='result')pauseParty()
       return true
@@ -148,6 +156,7 @@
       if(!g.t)l.launch[k]=a
     }
     if(g.t&&(a==='ok'||a==='alternate'))next.arm=true
+    if(g.t&&g.mode==='fuse'&&a==='basic')next.basic=true
     return true
   }
   function fuseStick(id){
@@ -166,7 +175,9 @@
   function pedals(g,commands){
     for(const {num,device}of humans()){
       const p=g.players.find(a=>a.num===num)
-      if(!p.alive||!p.brakes||(!commands[num]?.arm&&!p.press))continue
+      if(!p.alive)continue
+      if(p.buffer&&U.pressed(device,p.buffer.dir))(commands[num]??={}).heldTurn=true
+      if(!p.brakes||(!commands[num]?.arm&&!p.press))continue
       const cmd=commands[num]??={}
       cmd.hold=U.pressed(device,'ok')
       const pressed=a=>Number(U.pressed(device,a))
@@ -269,9 +280,9 @@
   function background(){
     S.stopRumble()
     if(P.live.g.mode==='fuse'){
-      // A release while paused or unplugged must not fire a shot.
+      // A release while paused or unplugged must not fire a shot or turn.
       P.live.inputs={}
-      for(const p of P.live.g.players)if(!p.cpu)delete p.press
+      for(const p of P.live.g.players)if(!p.cpu){delete p.press;delete p.buffer}
     }
     U.step=null
     U.draw=()=>{display();S.curtain()}
